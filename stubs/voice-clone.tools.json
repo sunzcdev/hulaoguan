@@ -1,0 +1,41 @@
+{
+ "server": "voice-clone",
+ "tools": [
+  {
+   "name": "clone_voice",
+   "description": "stub tool voice-clone:clone_voice (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "design_voice",
+   "description": "stub tool voice-clone:design_voice (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "list_voices",
+   "description": "stub tool voice-clone:list_voices (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "register_voice",
+   "description": "stub tool voice-clone:register_voice (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

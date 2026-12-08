@@ -1,0 +1,41 @@
+{
+ "server": "modal-gpu",
+ "tools": [
+  {
+   "name": "gpu_result",
+   "description": "stub tool modal-gpu:gpu_result (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "gpu_status",
+   "description": "stub tool modal-gpu:gpu_status (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "gpu_submit",
+   "description": "stub tool modal-gpu:gpu_submit (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "gpu_upload",
+   "description": "stub tool modal-gpu:gpu_upload (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

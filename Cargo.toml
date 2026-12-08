@@ -1,0 +1,58 @@
+[package]
+name = "rust-mcp-gateway"
+version = "0.1.0"
+edition = "2021"
+description = "Hulaoguan: a Rust MCP gateway aggregating downstream MCP servers behind one Streamable HTTP endpoint, with presets, OAuth 2.1, Tailscale identity auth, and session management."
+license = "Apache-2.0"
+
+[[bin]]
+name = "rust-mcp-gateway"
+path = "src/main.rs"
+
+[[bin]]
+name = "echo-downstream"
+path = "src/bin/echo_downstream.rs"
+
+[[bin]]
+name = "acceptance-test"
+path = "src/bin/acceptance_test.rs"
+
+[[bin]]
+name = "stub-downstream"
+path = "src/bin/stub_downstream.rs"
+
+[[bin]]
+name = "acceptance-test-stage1"
+path = "src/bin/acceptance_test_stage1.rs"
+
+[dependencies]
+# tower-mcp pinned to 0.30.2 per design (do NOT chase latest).
+# Features: http = Streamable HTTP server transport; http-client = HTTP client
+# transport for the acceptance test. No `proxy` feature: in 0.30.2 McpProxy can
+# only be served over GenericStdioTransport, HttpTransport takes McpRouter
+# only, so stage 0 forwards through McpRouter instead (see README.md).
+tower-mcp = { version = "=0.30.2", features = ["http", "http-client"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Instrumentation (§3.3, diagnostic build only): tokio-console task
+# telemetry. Requires RUSTFLAGS="--cfg tokio_unstable" at build time.
+console-subscriber = "0.4"
+# Stage 2 (OAuth 2.1 server): oauth2 crate is the protocol skeleton
+# (PKCE types, client/token newtypes); storage + consent are hand-written
+# with family semantics. openidconnect is deliberately NOT pulled:
+# the family flow issues no id_token and has no userinfo (SPEC §6.1).
+oauth2 = "5"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.9"
+uuid = { version = "1", features = ["v4"] }
+scrypt = { version = "0.12", features = ["password-hash", "phc"] }
+serde_urlencoded = "0.7"
+# Stage 4 (session store): async_trait for the tower-mcp SessionStore
+# trait impl. Already in Cargo.lock as a tower-mcp transitive dep
+# (0.1.92); pinned to the 0.1 line like the rest of the tree.
+async-trait = "0.1"

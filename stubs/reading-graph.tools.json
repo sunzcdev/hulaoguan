@@ -1,0 +1,113 @@
+{
+ "server": "reading-graph",
+ "tools": [
+  {
+   "name": "reading_analyze",
+   "description": "stub tool reading-graph:reading_analyze (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_entity",
+   "description": "stub tool reading-graph:reading_entity (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_history",
+   "description": "stub tool reading-graph:reading_history (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_ingest",
+   "description": "stub tool reading-graph:reading_ingest (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_interest",
+   "description": "stub tool reading-graph:reading_interest (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_navigate",
+   "description": "stub tool reading-graph:reading_navigate (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_profile",
+   "description": "stub tool reading-graph:reading_profile (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_record",
+   "description": "stub tool reading-graph:reading_record (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_relate",
+   "description": "stub tool reading-graph:reading_relate (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_search",
+   "description": "stub tool reading-graph:reading_search (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_seek",
+   "description": "stub tool reading-graph:reading_seek (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "reading_status",
+   "description": "stub tool reading-graph:reading_status (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

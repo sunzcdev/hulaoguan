@@ -1,0 +1,59 @@
+{
+ "server": "mail-tool",
+ "tools": [
+  {
+   "name": "mail_accounts",
+   "description": "stub tool mail-tool:mail_accounts (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "mail_inbox",
+   "description": "stub tool mail-tool:mail_inbox (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "mail_read",
+   "description": "stub tool mail-tool:mail_read (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "mail_reply",
+   "description": "stub tool mail-tool:mail_reply (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "mail_search",
+   "description": "stub tool mail-tool:mail_search (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "mail_send",
+   "description": "stub tool mail-tool:mail_send (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "server": "wechat-mcp",
+ "tools": [
+  {
+   "name": "wechat_chats",
+   "description": "stub tool wechat-mcp:wechat_chats (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "wechat_query",
+   "description": "stub tool wechat-mcp:wechat_query (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "wechat_watch_add",
+   "description": "stub tool wechat-mcp:wechat_watch_add (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "wechat_watch_list",
+   "description": "stub tool wechat-mcp:wechat_watch_list (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "wechat_watch_remove",
+   "description": "stub tool wechat-mcp:wechat_watch_remove (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

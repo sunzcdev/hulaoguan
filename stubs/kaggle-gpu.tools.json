@@ -1,0 +1,6378 @@
+{
+ "server": "kaggle-gpu",
+ "tools": [
+  {
+   "name": "authorize",
+   "description": "This tool can be used to authorize with Kaggle but it is only compatible with certain clients. See kaggle.com/docs/mcp for more information",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "cancel_notebook_session",
+   "description": "Cancel a notebook session.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "kernelSessionId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "create_benchmark_arena_settings",
+   "description": "Create a benchmark version's arena.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       },
+       "settings": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "arenaTaskVersionIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "votesTaskVersionIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "voteCountNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "artifactPath": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "artifactType": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "Video",
+           "Image",
+           "Html",
+           "Text",
+           "Game"
+          ]
+         },
+         "revealCandidates": {
+          "type": "boolean"
+         },
+         "votingEnabled": {
+          "type": "boolean"
+         },
+         "galleryEnabled": {
+          "type": "boolean"
+         },
+         "arenaTaskVersionId": {
+          "type": "integer"
+         },
+         "hasArenaTaskVersionId": {
+          "type": "boolean"
+         },
+         "galleryCardSize": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "ExtraSmall",
+           "Small",
+           "Medium",
+           "Large"
+          ]
+         },
+         "expandArtifacts": {
+          "type": "boolean"
+         },
+         "showVoteCounts": {
+          "type": "boolean"
+         },
+         "votesTaskVersionId": {
+          "type": "integer"
+         },
+         "hasVotesTaskVersionId": {
+          "type": "boolean"
+         },
+         "voteCount": {
+          "type": "integer"
+         },
+         "hasVoteCount": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "create_benchmark_task_from_prompt",
+   "description": "Create a new benchmark task from a prompt.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "taskDescription": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "assertionDescription": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "create_code_competition_submission",
+   "description": "Submit a kernel to a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "kernelVersionNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "fileNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "submissionDescriptionNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelOwner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelVersion": {
+        "type": "integer"
+       },
+       "hasKernelVersion": {
+        "type": "boolean"
+       },
+       "fileName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasFileName": {
+        "type": "boolean"
+       },
+       "submissionDescription": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSubmissionDescription": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "create_model",
+   "description": "Create a new model.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "subtitleNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "isPrivateNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "descriptionNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "provenanceSourcesNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "slug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "subtitle": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSubtitle": {
+        "type": "boolean"
+       },
+       "isPrivate": {
+        "type": "boolean"
+       },
+       "hasIsPrivate": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDescription": {
+        "type": "boolean"
+       },
+       "publishTime": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "seconds": {
+          "type": "integer"
+         },
+         "nanos": {
+          "type": "integer"
+         }
+        }
+       },
+       "provenanceSources": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasProvenanceSources": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "create_notebook_session",
+   "description": "Create a new notebook session.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "languageNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "dockerImageNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "machineShapeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "enableInternetNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "slug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "language": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasLanguage": {
+        "type": "boolean"
+       },
+       "kernelType": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasKernelType": {
+        "type": "boolean"
+       },
+       "dockerImage": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDockerImage": {
+        "type": "boolean"
+       },
+       "machineShape": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasMachineShape": {
+        "type": "boolean"
+       },
+       "enableInternet": {
+        "type": "boolean"
+       },
+       "hasEnableInternet": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_competition_data_file",
+   "description": "Download a single data file for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "fileName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_competition_data_files",
+   "description": "Download all data files for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_competition_leaderboard",
+   "description": "Download the leaderboard for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_competition_submission",
+   "description": "Download the file for one of your competition submissions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "submissionId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_dataset",
+   "description": "Download a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "fileNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetVersionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "hashLinkNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "fileName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasFileName": {
+        "type": "boolean"
+       },
+       "datasetVersionNumber": {
+        "type": "integer"
+       },
+       "hasDatasetVersionNumber": {
+        "type": "boolean"
+       },
+       "raw": {
+        "type": "boolean"
+       },
+       "hashLink": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasHashLink": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_hackathon_write_ups",
+   "description": "Exports a CSV with the data from all submitted writeups after the hackathon has closed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "competitionNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionId": {
+        "type": "integer"
+       },
+       "hasCompetitionId": {
+        "type": "boolean"
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasCompetitionName": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_model_variation_version",
+   "description": "Get a url where the files for a model variation version can be downloaded.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pathNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "framework": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TensorFlow1",
+         "TensorFlow2",
+         "TfLite",
+         "TfJs",
+         "PyTorch",
+         "Jax",
+         "Coral",
+         "ScikitLearn",
+         "Mxnet",
+         "Onnx",
+         "Keras",
+         "Api",
+         "Other",
+         "Flax",
+         "Pax",
+         "Transformers",
+         "MaxText",
+         "GemmaCpp",
+         "Ggml",
+         "TensorRtLlm",
+         "Gguf",
+         "Triton",
+         "Vllm"
+        ]
+       },
+       "instanceSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPath": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_notebook_output",
+   "description": "Download the output of a notebook.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "filePathNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "filePath": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasFilePath": {
+        "type": "boolean"
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "download_notebook_output_zip",
+   "description": "Download the zipped output of a notebook.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "kernelSessionId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_accelerator_quota",
+   "description": "Get the current user's weekly GPU and TPU quota usage.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_benchmark_arena_settings",
+   "description": "Get a benchmark version's arena settings.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_benchmark_leaderboard",
+   "description": "Get the leaderboard for a benchmark.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_competition",
+   "description": "Get competition metadata.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_competition_data_files_summary",
+   "description": "Get a summary of the data files for a competition, including number and type of files as well as column metadata.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_competition_leaderboard",
+   "description": "Get the leaderboard for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "overridePublicNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "overridePublic": {
+        "type": "boolean"
+       },
+       "hasOverridePublic": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_competition_submission",
+   "description": "Get metadata about a competition submission.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ref": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_dataset_files_summary",
+   "description": "Get a summary of the data files in a dataset, including number and type of files as well as column metadata.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "datasetVersionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetVersionNumber": {
+        "type": "integer"
+       },
+       "hasDatasetVersionNumber": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_dataset_info",
+   "description": "Get information about a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_dataset_metadata",
+   "description": "Get metadata about a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_dataset_status",
+   "description": "Get the processing status of a dataset, indicating whether the dataset is still processing, completed, or failed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_episode_agent_logs",
+   "description": "Download agent logs for a simulation episode.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "episodeId": {
+        "type": "integer"
+       },
+       "agentIndex": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_episode_replay",
+   "description": "Download the replay for a simulation episode.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "episodeId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_forum",
+   "description": "Get details about a discussion forum, including its name, description, and topic count.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "forumIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "forumSlugNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasReadMask": {
+        "type": "boolean"
+       },
+       "forumId": {
+        "type": "integer"
+       },
+       "hasForumId": {
+        "type": "boolean"
+       },
+       "forumSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasForumSlug": {
+        "type": "boolean"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "forumIdOrSlugCase": {
+        "type": "string",
+        "enum": [
+         "None",
+         "ForumId",
+         "ForumSlug"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_forum_topic",
+   "description": "Get a discussion topic by ID, optionally including its comments.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "initialPageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "startingCommentIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "forumTopicId": {
+        "type": "integer"
+       },
+       "includeComments": {
+        "type": "boolean"
+       },
+       "initialPageSize": {
+        "type": "integer"
+       },
+       "hasInitialPageSize": {
+        "type": "boolean"
+       },
+       "startingCommentId": {
+        "type": "integer"
+       },
+       "hasStartingCommentId": {
+        "type": "boolean"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_hackathon_overview",
+   "description": "Get all the overview page content for a hackathon competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_hackathon_write_up",
+   "description": "Get a single hackathon write-up submission by ID for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hackathonWriteUpId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_model",
+   "description": "Get a metadata about a model.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_model_variation",
+   "description": "Get metadata about a model variation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "framework": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TensorFlow1",
+         "TensorFlow2",
+         "TfLite",
+         "TfJs",
+         "PyTorch",
+         "Jax",
+         "Coral",
+         "ScikitLearn",
+         "Mxnet",
+         "Onnx",
+         "Keras",
+         "Api",
+         "Other",
+         "Flax",
+         "Pax",
+         "Transformers",
+         "MaxText",
+         "GemmaCpp",
+         "Ggml",
+         "TensorRtLlm",
+         "Gguf",
+         "Triton",
+         "Vllm"
+        ]
+       },
+       "instanceSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_notebook_info",
+   "description": "Get information about a notebook.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionLabelNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionLabel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasVersionLabel": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_notebook_session_status",
+   "description": "Get the status of a notebook session, indicating whether it is running, completed, or failed..",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionLabelNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionLabel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasVersionLabel": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_resolved_writeup_links",
+   "description": "Get resolved information for all links in a writeup, including download URLs, file summaries, and metadata for datasets, notebooks, YouTube videos, and external links.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "writeUpId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_user_profile",
+   "description": "Get a user's public profile.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "userNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasUserName": {
+        "type": "boolean"
+       },
+       "userId": {
+        "type": "integer"
+       },
+       "hasUserId": {
+        "type": "boolean"
+       },
+       "userIdentifierCase": {
+        "type": "string",
+        "enum": [
+         "None",
+         "UserName",
+         "UserId"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_writeup",
+   "description": "Get a writeup by ID.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "writeUpId": {
+        "type": "integer"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_writeup_by_slug",
+   "description": "Get a writeup by its slug.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "userNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "forumNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "slug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasUserName": {
+        "type": "boolean"
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasCompetitionName": {
+        "type": "boolean"
+       },
+       "forumName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasForumName": {
+        "type": "boolean"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "slugAssociationCase": {
+        "type": "string",
+        "enum": [
+         "None",
+         "UserName",
+         "CompetitionName",
+         "ForumName"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "get_writeup_by_topic",
+   "description": "Get a writeup by its linked forum topic ID. Use this when you found a writeup via forum discussions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "forumTopicId": {
+        "type": "integer"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_benchmark_arena_combinations",
+   "description": "List the task and candidate combinations in a benchmark version's arena.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_competition_data_files",
+   "description": "List the data files for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_competition_data_tree_files",
+   "description": "List the data files by directory for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pathNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPath": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_competition_pages",
+   "description": "List the content pages for a competition (overview, rules, evaluation, data description, etc.).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageName": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_competition_topics",
+   "description": "List discussion topics for a competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "sortByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Hot",
+         "Top",
+         "New",
+         "Recent",
+         "Active",
+         "Relevance",
+         null
+        ]
+       },
+       "pageNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Hot",
+         "Top",
+         "New",
+         "Recent",
+         "Active",
+         "Relevance"
+        ]
+       },
+       "hasSortBy": {
+        "type": "boolean"
+       },
+       "page": {
+        "type": "integer"
+       },
+       "hasPage": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_dataset_files",
+   "description": "List the files in a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "datasetVersionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetVersionNumber": {
+        "type": "integer"
+       },
+       "hasDatasetVersionNumber": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_dataset_tree_files",
+   "description": "List the files in a dataset by directory.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "datasetVersionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pathNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetVersionNumber": {
+        "type": "integer"
+       },
+       "hasDatasetVersionNumber": {
+        "type": "boolean"
+       },
+       "path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPath": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_forum_topics",
+   "description": "List and search discussion topics. Omit forum_id to search across all forums.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "forumIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "searchQueryNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "filterCategoryIdsSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "integer"
+        }
+       },
+       "category": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "All",
+         "Forums",
+         "Competitions",
+         "Datasets",
+         "CompetitionWriteUps",
+         "Models",
+         "Benchmarks"
+        ]
+       },
+       "forumId": {
+        "type": "integer"
+       },
+       "hasForumId": {
+        "type": "boolean"
+       },
+       "group": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "All",
+         "Owned",
+         "Upvoted",
+         "Bookmarked",
+         "MyActivity",
+         "Drafts"
+        ]
+       },
+       "page": {
+        "type": "integer"
+       },
+       "searchQuery": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSearchQuery": {
+        "type": "boolean"
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Hot",
+         "Top",
+         "New",
+         "Recent",
+         "Active",
+         "Relevance"
+        ]
+       },
+       "recency": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Last30Days",
+         "Last7Days",
+         "Today"
+        ]
+       },
+       "myActivity": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Published",
+         "Commented",
+         "Viewed"
+        ]
+       },
+       "author": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Admin"
+        ]
+       },
+       "filterCategoryIds": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_forums",
+   "description": "List all top-level discussion forums on Kaggle.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_hackathon_tracks",
+   "description": "List the tracks for a hackathon competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_hackathon_write_ups",
+   "description": "List hackathon write-up submissions for a competition. Supports filtering by track and winner status.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "teamIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "publishedNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "winnerNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "templateNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "skipNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "hostOrJudgeNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "competitionNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hackathonTrackIdsSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "integer"
+        }
+       },
+       "competitionId": {
+        "type": "integer"
+       },
+       "hasCompetitionId": {
+        "type": "boolean"
+       },
+       "teamId": {
+        "type": "integer"
+       },
+       "hasTeamId": {
+        "type": "boolean"
+       },
+       "hackathonTrackIds": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "integer"
+        }
+       },
+       "published": {
+        "type": "boolean"
+       },
+       "hasPublished": {
+        "type": "boolean"
+       },
+       "winner": {
+        "type": "boolean"
+       },
+       "hasWinner": {
+        "type": "boolean"
+       },
+       "template": {
+        "type": "boolean"
+       },
+       "hasTemplate": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "skip": {
+        "type": "integer"
+       },
+       "hasSkip": {
+        "type": "boolean"
+       },
+       "readMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "hostOrJudge": {
+        "type": "boolean"
+       },
+       "hasHostOrJudge": {
+        "type": "boolean"
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasCompetitionName": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_model_variation_version_files",
+   "description": "List the files of a model variation version.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "instanceSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "framework": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TensorFlow1",
+         "TensorFlow2",
+         "TfLite",
+         "TfJs",
+         "PyTorch",
+         "Jax",
+         "Coral",
+         "ScikitLearn",
+         "Mxnet",
+         "Onnx",
+         "Keras",
+         "Api",
+         "Other",
+         "Flax",
+         "Pax",
+         "Transformers",
+         "MaxText",
+         "GemmaCpp",
+         "Ggml",
+         "TensorRtLlm",
+         "Gguf",
+         "Triton",
+         "Vllm"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_model_variation_versions",
+   "description": "List model variation versions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "instanceSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "framework": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TensorFlow1",
+         "TensorFlow2",
+         "TfLite",
+         "TfJs",
+         "PyTorch",
+         "Jax",
+         "Coral",
+         "ScikitLearn",
+         "Mxnet",
+         "Onnx",
+         "Keras",
+         "Api",
+         "Other",
+         "Flax",
+         "Pax",
+         "Transformers",
+         "MaxText",
+         "GemmaCpp",
+         "Ggml",
+         "TensorRtLlm",
+         "Gguf",
+         "Triton",
+         "Vllm"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_model_variations",
+   "description": "List model variations.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_models",
+   "description": "List models.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "searchNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sortByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Hotness",
+         "DownloadCount",
+         "VoteCount",
+         "NotebookCount",
+         "PublishTime",
+         "CreateTime",
+         "UpdateTime",
+         "ViewTimeDesc",
+         null
+        ]
+       },
+       "ownerNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "onlyVertexModelsNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "search": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSearch": {
+        "type": "boolean"
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Hotness",
+         "DownloadCount",
+         "VoteCount",
+         "NotebookCount",
+         "PublishTime",
+         "CreateTime",
+         "UpdateTime",
+         "ViewTimeDesc"
+        ]
+       },
+       "hasSortBy": {
+        "type": "boolean"
+       },
+       "owner": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasOwner": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "onlyVertexModels": {
+        "type": "boolean"
+       },
+       "hasOnlyVertexModels": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_notebook_files",
+   "description": "List the files in a notebook.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionLabelNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "versionLabel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasVersionLabel": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_notebook_session_output",
+   "description": "List the output files of a notebook session.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionLabelNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "versionLabel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasVersionLabel": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_submission_episodes",
+   "description": "List episodes for a submission in a simulation competition.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "submissionId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_team_public_submissions",
+   "description": "List the public-safe submissions for a team. For simulation competitions this is every active (leaderboard-eligible) submission; for regular competitions it is the single submission currently on the public leaderboard.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "teamId": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "list_topic_messages",
+   "description": "List discussion messages within a competition topic.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "sortByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Hot",
+         "New",
+         "Old",
+         "Top",
+         null
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "topicId": {
+        "type": "integer"
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Hot",
+         "New",
+         "Old",
+         "Top"
+        ]
+       },
+       "hasSortBy": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "save_notebook",
+   "description": "Save a notebook and run it from top to bottom.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "idNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "slugNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "newTitleNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "textNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "languageNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "isPrivateNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "enableGpuNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "enableTpuNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "enableInternetNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "dockerImagePinningTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sessionTimeoutSecondsNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "priorityNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "dockerImageNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelExecutionTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "SaveAndRunAll",
+         "InterActive",
+         "QuickSave",
+         null
+        ]
+       },
+       "machineShapeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetDataSourcesSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "kernelDataSourcesSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "competitionDataSourcesSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "categoryIdsSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "modelDataSourcesSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "id": {
+        "type": "integer"
+       },
+       "hasId": {
+        "type": "boolean"
+       },
+       "slug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSlug": {
+        "type": "boolean"
+       },
+       "newTitle": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasNewTitle": {
+        "type": "boolean"
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasText": {
+        "type": "boolean"
+       },
+       "language": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasLanguage": {
+        "type": "boolean"
+       },
+       "kernelType": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasKernelType": {
+        "type": "boolean"
+       },
+       "datasetDataSources": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "kernelDataSources": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "competitionDataSources": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "categoryIds": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "isPrivate": {
+        "type": "boolean"
+       },
+       "hasIsPrivate": {
+        "type": "boolean"
+       },
+       "enableGpu": {
+        "type": "boolean"
+       },
+       "hasEnableGpu": {
+        "type": "boolean"
+       },
+       "enableTpu": {
+        "type": "boolean"
+       },
+       "hasEnableTpu": {
+        "type": "boolean"
+       },
+       "enableInternet": {
+        "type": "boolean"
+       },
+       "hasEnableInternet": {
+        "type": "boolean"
+       },
+       "dockerImagePinningType": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDockerImagePinningType": {
+        "type": "boolean"
+       },
+       "modelDataSources": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "sessionTimeoutSeconds": {
+        "type": "integer"
+       },
+       "hasSessionTimeoutSeconds": {
+        "type": "boolean"
+       },
+       "priority": {
+        "type": "integer"
+       },
+       "hasPriority": {
+        "type": "boolean"
+       },
+       "dockerImage": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDockerImage": {
+        "type": "boolean"
+       },
+       "kernelExecutionType": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "SaveAndRunAll",
+         "InterActive",
+         "QuickSave"
+        ]
+       },
+       "hasKernelExecutionType": {
+        "type": "boolean"
+       },
+       "machineShape": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasMachineShape": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "search_competition_submissions",
+   "description": "Search for competition submissions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "pageNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Date",
+         "Name",
+         "PrivateScore",
+         "PublicScore"
+        ]
+       },
+       "group": {
+        "type": "string",
+        "enum": [
+         "All",
+         "Successful",
+         "Selected"
+        ]
+       },
+       "page": {
+        "type": "integer"
+       },
+       "hasPage": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "search_competitions",
+   "description": "Search for competitions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "groupNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "General",
+         "Entered",
+         "Community",
+         "Hosted",
+         "Unlaunched",
+         "UnlaunchedCommunity",
+         "Everything",
+         null
+        ]
+       },
+       "categoryNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Featured",
+         "Research",
+         "Recruitment",
+         "GettingStarted",
+         "Masters",
+         "Playground",
+         "Community",
+         "Analytics",
+         null
+        ]
+       },
+       "sortByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Grouped",
+         "Best",
+         "Prize",
+         "EarliestDeadline",
+         "LatestDeadline",
+         "NumberOfTeams",
+         "Relevance",
+         "RecentlyCreated",
+         null
+        ]
+       },
+       "searchNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "group": {
+        "type": "string",
+        "enum": [
+         "General",
+         "Entered",
+         "Community",
+         "Hosted",
+         "Unlaunched",
+         "UnlaunchedCommunity",
+         "Everything"
+        ]
+       },
+       "hasGroup": {
+        "type": "boolean"
+       },
+       "category": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Featured",
+         "Research",
+         "Recruitment",
+         "GettingStarted",
+         "Masters",
+         "Playground",
+         "Community",
+         "Analytics"
+        ]
+       },
+       "hasCategory": {
+        "type": "boolean"
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Grouped",
+         "Best",
+         "Prize",
+         "EarliestDeadline",
+         "LatestDeadline",
+         "NumberOfTeams",
+         "Relevance",
+         "RecentlyCreated"
+        ]
+       },
+       "hasSortBy": {
+        "type": "boolean"
+       },
+       "search": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSearch": {
+        "type": "boolean"
+       },
+       "page": {
+        "type": "integer"
+       },
+       "hasPage": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "search_content",
+   "description": "Search across all Kaggle content types (competitions, datasets, notebooks, models, discussions, users, benchmarks).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "canonicalOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "DateCreated",
+         "DateUpdated",
+         "Hotness",
+         "LastViewed",
+         "TotalComments",
+         "Votes",
+         null
+        ]
+       },
+       "competitionsOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Deadline",
+         "PrizeValue",
+         "TeamRank",
+         "LastSubmissionDate",
+         null
+        ]
+       },
+       "datasetsOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "UsabilityRating",
+         null
+        ]
+       },
+       "kernelsOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "TotalComments",
+         null
+        ]
+       },
+       "modelsOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "ModelsSearchOrderByUnspecified",
+         "ModelsSearchOrderByDownloadCount",
+         "ModelsSearchOrderByNotebookCount",
+         "ModelsSearchOrderByPublishDate",
+         null
+        ]
+       },
+       "discussionsOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "LastTopicCommentDate",
+         null
+        ]
+       },
+       "usersOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "CompetitionRanking",
+         "KernelRanking",
+         "DatasetRanking",
+         "DisplayName",
+         "TierAndLevel",
+         "OldestJoinDate",
+         "NewestJoinDate",
+         null
+        ]
+       },
+       "benchmarksOrderByNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "Relevance",
+         "Hotness",
+         null
+        ]
+       },
+       "maxPageSize": {
+        "type": "integer"
+       },
+       "filters": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "collectionIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "onlyCountsNullable": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "ownerUserIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "ownerOrganizationIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "documentTypesSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string",
+           "enum": [
+            "Unspecified",
+            "Blog",
+            "Competition",
+            "Dataset",
+            "Kernel",
+            "Comment",
+            "Topic",
+            "User",
+            "Course",
+            "Tutorial",
+            "Model",
+            "Resourcereference",
+            "Benchmarktask",
+            "Benchmark",
+            "Benchmarkmodelcard"
+           ]
+          }
+         },
+         "tagIdsSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "integer"
+          }
+         },
+         "competitionIdsSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "integer"
+          }
+         },
+         "sharedViaGroupsSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         },
+         "query": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "listType": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "LandingCards",
+           "LandingList",
+           "UserProfile",
+           "YourWork",
+           "Collections",
+           "Bookmarks",
+           "OrganizationProfile",
+           "CompetitionCollections",
+           "ActiveCompetitions"
+          ]
+         },
+         "privacy": {
+          "type": "string",
+          "enum": [
+           "All",
+           "Private",
+           "Public"
+          ]
+         },
+         "ownerType": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "Owns",
+           "Collaborations",
+           "SharedWithCurrentUser"
+          ]
+         },
+         "documentTypes": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string",
+           "enum": [
+            "Unspecified",
+            "Blog",
+            "Competition",
+            "Dataset",
+            "Kernel",
+            "Comment",
+            "Topic",
+            "User",
+            "Course",
+            "Tutorial",
+            "Model",
+            "Resourcereference",
+            "Benchmarktask",
+            "Benchmark",
+            "Benchmarkmodelcard"
+           ]
+          }
+         },
+         "tagIds": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "integer"
+          }
+         },
+         "collectionId": {
+          "type": "integer"
+         },
+         "hasCollectionId": {
+          "type": "boolean"
+         },
+         "competitionIds": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "integer"
+          }
+         },
+         "onlyCounts": {
+          "type": "boolean"
+         },
+         "hasOnlyCounts": {
+          "type": "boolean"
+         },
+         "ownerUserId": {
+          "type": "integer"
+         },
+         "hasOwnerUserId": {
+          "type": "boolean"
+         },
+         "ownerOrganizationId": {
+          "type": "integer"
+         },
+         "hasOwnerOrganizationId": {
+          "type": "boolean"
+         },
+         "countGroupings": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "byDocumentTypeNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "byCompetitionIdNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "byDocumentType": {
+            "type": "boolean"
+           },
+           "hasByDocumentType": {
+            "type": "boolean"
+           },
+           "byCompetitionId": {
+            "type": "boolean"
+           },
+           "hasByCompetitionId": {
+            "type": "boolean"
+           }
+          }
+         },
+         "sharedViaGroups": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         },
+         "competitionFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "earnedMedalNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "hackathonNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "role": {
+            "type": "string",
+            "enum": [
+             "Any",
+             "Host",
+             "Participant",
+             "ParticipantOnly",
+             "Judge"
+            ]
+           },
+           "status": {
+            "type": "string",
+            "enum": [
+             "Any",
+             "Active",
+             "Complete",
+             "Unlaunched"
+            ]
+           },
+           "earnedMedal": {
+            "type": "boolean"
+           },
+           "hasEarnedMedal": {
+            "type": "boolean"
+           },
+           "profileVisibility": {
+            "type": "string",
+            "enum": [
+             "Any",
+             "Visible",
+             "Hidden"
+            ]
+           },
+           "hackathon": {
+            "type": "boolean"
+           },
+           "hasHackathon": {
+            "type": "boolean"
+           }
+          }
+         },
+         "datasetFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "licenseGroupNullable": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "enum": [
+             "All",
+             "Cc",
+             "Gpl",
+             "Odb",
+             "Other",
+             null
+            ]
+           },
+           "sizeNullable": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "enum": [
+             "All",
+             "Small",
+             "Medium",
+             "Large",
+             null
+            ]
+           },
+           "earnedMedalNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "fileType": {
+            "type": "string",
+            "enum": [
+             "All",
+             "Csv",
+             "Sqlite",
+             "Json",
+             "BigQuery",
+             "Parquet"
+            ]
+           },
+           "licenseGroup": {
+            "type": "string",
+            "enum": [
+             "All",
+             "Cc",
+             "Gpl",
+             "Odb",
+             "Other"
+            ]
+           },
+           "hasLicenseGroup": {
+            "type": "boolean"
+           },
+           "size": {
+            "type": "string",
+            "enum": [
+             "All",
+             "Small",
+             "Medium",
+             "Large"
+            ]
+           },
+           "hasSize": {
+            "type": "boolean"
+           },
+           "earnedMedal": {
+            "type": "boolean"
+           },
+           "hasEarnedMedal": {
+            "type": "boolean"
+           }
+          }
+         },
+         "discussionFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "draftsOnlyNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "includeHiddenHackathonWriteUpsNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "publishedOnlyNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "writeUpTypesSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string",
+             "enum": [
+              "Unspecified",
+              "HackathonProject",
+              "CompetitionSolution",
+              "PersonalProject",
+              "Knowledge",
+              "ForumTopic",
+              "Blog"
+             ]
+            }
+           },
+           "hackathonTrackIdsSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "sourceType": {
+            "type": "string",
+            "enum": [
+             "Unspecified",
+             "Competition",
+             "Dataset",
+             "Kernel",
+             "SiteForum",
+             "CompetitionSolution",
+             "Model",
+             "WriteUp",
+             "LearnTrack",
+             "Benchmark",
+             "BenchmarkTask"
+            ]
+           },
+           "onlyNewComments": {
+            "type": "boolean"
+           },
+           "writeUpInclusionType": {
+            "type": "string",
+            "enum": [
+             "Unspecified",
+             "Exclude",
+             "Include",
+             "Only"
+            ]
+           },
+           "writeUpTypes": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string",
+             "enum": [
+              "Unspecified",
+              "HackathonProject",
+              "CompetitionSolution",
+              "PersonalProject",
+              "Knowledge",
+              "ForumTopic",
+              "Blog"
+             ]
+            }
+           },
+           "hackathonTrackIds": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "draftsOnly": {
+            "type": "boolean"
+           },
+           "hasDraftsOnly": {
+            "type": "boolean"
+           },
+           "includeHiddenHackathonWriteUps": {
+            "type": "boolean"
+           },
+           "hasIncludeHiddenHackathonWriteUps": {
+            "type": "boolean"
+           },
+           "publishedOnly": {
+            "type": "boolean"
+           },
+           "hasPublishedOnly": {
+            "type": "boolean"
+           }
+          }
+         },
+         "kernelFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "languageNullable": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "earnedMedalNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "language": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "hasLanguage": {
+            "type": "boolean"
+           },
+           "earnedMedal": {
+            "type": "boolean"
+           },
+           "hasEarnedMedal": {
+            "type": "boolean"
+           }
+          }
+         },
+         "modelFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "size": {
+            "type": [
+             "object",
+             "null"
+            ],
+            "properties": {
+             "min": {
+              "type": "integer"
+             },
+             "max": {
+              "type": "integer"
+             }
+            }
+           }
+          }
+         },
+         "userFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "tierNullable": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "enum": [
+             "Novice",
+             "Contributor",
+             "Expert",
+             "Master",
+             "Grandmaster",
+             "Staff",
+             "Organization",
+             "Recalc",
+             null
+            ]
+           },
+           "requireRankingForTypeNullable": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "enum": [
+             "Unspecified",
+             "Competitions",
+             "Notebooks",
+             "Discussion",
+             "Datasets",
+             null
+            ]
+           },
+           "userLocationsSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string"
+            }
+           },
+           "userIdsSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "occupationOrganizationNamesSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string"
+            }
+           },
+           "userLocations": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string"
+            }
+           },
+           "tier": {
+            "type": "string",
+            "enum": [
+             "Novice",
+             "Contributor",
+             "Expert",
+             "Master",
+             "Grandmaster",
+             "Staff",
+             "Organization",
+             "Recalc"
+            ]
+           },
+           "hasTier": {
+            "type": "boolean"
+           },
+           "userIds": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "requireRankingForType": {
+            "type": "string",
+            "enum": [
+             "Unspecified",
+             "Competitions",
+             "Notebooks",
+             "Discussion",
+             "Datasets"
+            ]
+           },
+           "hasRequireRankingForType": {
+            "type": "boolean"
+           },
+           "occupationOrganizationNames": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string"
+            }
+           },
+           "grandmasterLevel": {
+            "type": [
+             "object",
+             "null"
+            ],
+            "properties": {
+             "min": {
+              "type": "integer"
+             },
+             "max": {
+              "type": "integer"
+             }
+            }
+           }
+          }
+         },
+         "benchmarkFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "benchmarkTypesSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string",
+             "enum": [
+              "Unspecified",
+              "Individual",
+              "Suite",
+              "Game",
+              "Personal"
+             ]
+            }
+           },
+           "organizationIdsSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "benchmarkTypes": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "string",
+             "enum": [
+              "Unspecified",
+              "Individual",
+              "Suite",
+              "Game",
+              "Personal"
+             ]
+            }
+           },
+           "organizationIds": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "integer"
+            }
+           },
+           "organizationOwnedOnly": {
+            "type": "boolean"
+           },
+           "userOwnedOnly": {
+            "type": "boolean"
+           },
+           "excludeDeprecated": {
+            "type": "boolean"
+           }
+          }
+         },
+         "benchmarkTaskFilters": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "includeMetricLeafTasksNullable": {
+            "type": [
+             "boolean",
+             "null"
+            ]
+           },
+           "includeMetricLeafTasks": {
+            "type": "boolean"
+           },
+           "hasIncludeMetricLeafTasks": {
+            "type": "boolean"
+           }
+          }
+         },
+         "ownerIdCase": {
+          "type": "string",
+          "enum": [
+           "None",
+           "OwnerUserId",
+           "OwnerOrganizationId"
+          ]
+         }
+        }
+       },
+       "canonicalOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "DateCreated",
+         "DateUpdated",
+         "Hotness",
+         "LastViewed",
+         "TotalComments",
+         "Votes"
+        ]
+       },
+       "hasCanonicalOrderBy": {
+        "type": "boolean"
+       },
+       "competitionsOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Deadline",
+         "PrizeValue",
+         "TeamRank",
+         "LastSubmissionDate"
+        ]
+       },
+       "hasCompetitionsOrderBy": {
+        "type": "boolean"
+       },
+       "datasetsOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "UsabilityRating"
+        ]
+       },
+       "hasDatasetsOrderBy": {
+        "type": "boolean"
+       },
+       "kernelsOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TotalComments"
+        ]
+       },
+       "hasKernelsOrderBy": {
+        "type": "boolean"
+       },
+       "modelsOrderBy": {
+        "type": "string",
+        "enum": [
+         "ModelsSearchOrderByUnspecified",
+         "ModelsSearchOrderByDownloadCount",
+         "ModelsSearchOrderByNotebookCount",
+         "ModelsSearchOrderByPublishDate"
+        ]
+       },
+       "hasModelsOrderBy": {
+        "type": "boolean"
+       },
+       "discussionsOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "LastTopicCommentDate"
+        ]
+       },
+       "hasDiscussionsOrderBy": {
+        "type": "boolean"
+       },
+       "usersOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "CompetitionRanking",
+         "KernelRanking",
+         "DatasetRanking",
+         "DisplayName",
+         "TierAndLevel",
+         "OldestJoinDate",
+         "NewestJoinDate"
+        ]
+       },
+       "hasUsersOrderBy": {
+        "type": "boolean"
+       },
+       "benchmarksOrderBy": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Relevance",
+         "Hotness"
+        ]
+       },
+       "hasBenchmarksOrderBy": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "skip": {
+        "type": "integer"
+       },
+       "orderByCase": {
+        "type": "string",
+        "enum": [
+         "None",
+         "CanonicalOrderBy",
+         "CompetitionsOrderBy",
+         "DatasetsOrderBy",
+         "KernelsOrderBy",
+         "ModelsOrderBy",
+         "DiscussionsOrderBy",
+         "UsersOrderBy",
+         "BenchmarksOrderBy"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "search_datasets",
+   "description": "Search for datasets.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "tagIdsNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "searchNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "minSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "maxSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "group": {
+        "type": "string",
+        "enum": [
+         "Public",
+         "My",
+         "User",
+         "UserSharedWithMe",
+         "Upvoted",
+         "MyPrivate",
+         "Organization",
+         "Featured",
+         "All",
+         "Unfeatured",
+         "MyPublic",
+         "Bookmarked",
+         "Collaboration",
+         "SharedWithUser"
+        ]
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Hottest",
+         "Votes",
+         "Updated",
+         "Active",
+         "Published",
+         "Relevance",
+         "LastViewed",
+         "Usability",
+         "DownloadCount",
+         "NotebookCount"
+        ]
+       },
+       "size": {
+        "type": "string",
+        "enum": [
+         "All",
+         "Small",
+         "Medium",
+         "Large"
+        ]
+       },
+       "fileType": {
+        "type": "string",
+        "enum": [
+         "All",
+         "Csv",
+         "Sqlite",
+         "Json",
+         "BigQuery",
+         "Parquet"
+        ]
+       },
+       "license": {
+        "type": "string",
+        "enum": [
+         "All",
+         "Cc",
+         "Gpl",
+         "Odb",
+         "Other"
+        ]
+       },
+       "viewed": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Viewed"
+        ]
+       },
+       "tagIds": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasTagIds": {
+        "type": "boolean"
+       },
+       "search": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSearch": {
+        "type": "boolean"
+       },
+       "user": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasUser": {
+        "type": "boolean"
+       },
+       "minSize": {
+        "type": "integer"
+       },
+       "hasMinSize": {
+        "type": "boolean"
+       },
+       "maxSize": {
+        "type": "integer"
+       },
+       "hasMaxSize": {
+        "type": "boolean"
+       },
+       "page": {
+        "type": "integer"
+       },
+       "hasPage": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "search_notebooks",
+   "description": "Search for notebooks.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "parentKernelNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "kernelTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "languageNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "outputTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "searchNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pageNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageSizeNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "pageTokenNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competition": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasCompetition": {
+        "type": "boolean"
+       },
+       "dataset": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDataset": {
+        "type": "boolean"
+       },
+       "parentKernel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasParentKernel": {
+        "type": "boolean"
+       },
+       "group": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "Profile",
+         "Upvoted",
+         "Everyone",
+         "Collaboration",
+         "Fork",
+         "Bookmarked",
+         "RecentlyViewed",
+         "PublicAndUsersPrivate"
+        ]
+       },
+       "kernelType": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasKernelType": {
+        "type": "boolean"
+       },
+       "language": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasLanguage": {
+        "type": "boolean"
+       },
+       "outputType": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasOutputType": {
+        "type": "boolean"
+       },
+       "search": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSearch": {
+        "type": "boolean"
+       },
+       "sortBy": {
+        "type": "string",
+        "enum": [
+         "Hotness",
+         "CommentCount",
+         "DateCreated",
+         "DateRun",
+         "Relevance",
+         "ScoreAscending",
+         "ScoreDescending",
+         "ViewCount",
+         "VoteCount"
+        ]
+       },
+       "user": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasUser": {
+        "type": "boolean"
+       },
+       "page": {
+        "type": "integer"
+       },
+       "hasPage": {
+        "type": "boolean"
+       },
+       "pageSize": {
+        "type": "integer"
+       },
+       "hasPageSize": {
+        "type": "boolean"
+       },
+       "pageToken": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasPageToken": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "start_competition_submission_upload",
+   "description": "Get a link to upload a competition submission file.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "competitionNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasCompetitionName": {
+        "type": "boolean"
+       },
+       "contentLength": {
+        "type": "integer"
+       },
+       "lastModifiedEpochSeconds": {
+        "type": "integer"
+       },
+       "fileName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "submit_to_competition",
+   "description": "Submit a new competition submission.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "submissionDescriptionNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkModelVersionIdNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "sandboxNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "competitionName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "blobFileTokens": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "submissionDescription": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSubmissionDescription": {
+        "type": "boolean"
+       },
+       "benchmarkModelVersionId": {
+        "type": "integer"
+       },
+       "hasBenchmarkModelVersionId": {
+        "type": "boolean"
+       },
+       "sandbox": {
+        "type": "boolean"
+       },
+       "hasSandbox": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "update_benchmark_arena_combinations",
+   "description": "Opt task and candidate combinations into or out of a benchmark version's arena.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "addSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "object",
+         "properties": {
+          "taskVersionId": {
+           "type": "integer"
+          },
+          "candidate": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "benchmarkModelVersionIdNullable": {
+             "type": [
+              "integer",
+              "null"
+             ]
+            },
+            "agentIdNullable": {
+             "type": [
+              "integer",
+              "null"
+             ]
+            },
+            "benchmarkModelVersionConfigIdNullable": {
+             "type": [
+              "integer",
+              "null"
+             ]
+            },
+            "reasoningEffortNullable": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "benchmarkModelVersionId": {
+             "type": "integer"
+            },
+            "hasBenchmarkModelVersionId": {
+             "type": "boolean"
+            },
+            "agentId": {
+             "type": "integer"
+            },
+            "hasAgentId": {
+             "type": "boolean"
+            },
+            "benchmarkModelVersionConfigId": {
+             "type": "integer"
+            },
+            "hasBenchmarkModelVersionConfigId": {
+             "type": "boolean"
+            },
+            "reasoningEffort": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "hasReasoningEffort": {
+             "type": "boolean"
+            },
+            "candidateCase": {
+             "type": "string",
+             "enum": [
+              "None",
+              "BenchmarkModelVersionId",
+              "AgentId",
+              "BenchmarkModelVersionConfigId"
+             ]
+            }
+           }
+          }
+         }
+        }
+       },
+       "removeSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "$ref": "#/properties/request/properties/addSetter/items"
+        }
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       },
+       "add": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "$ref": "#/properties/request/properties/addSetter/items"
+        }
+       },
+       "remove": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "$ref": "#/properties/request/properties/addSetter/items"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "update_benchmark_arena_settings",
+   "description": "Update a benchmark version's arena settings.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "versionNumberNullable": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "benchmarkSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "versionNumber": {
+        "type": "integer"
+       },
+       "hasVersionNumber": {
+        "type": "boolean"
+       },
+       "settings": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "arenaTaskVersionIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "votesTaskVersionIdNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "voteCountNullable": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "artifactPath": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "artifactType": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "Video",
+           "Image",
+           "Html",
+           "Text",
+           "Game"
+          ]
+         },
+         "revealCandidates": {
+          "type": "boolean"
+         },
+         "votingEnabled": {
+          "type": "boolean"
+         },
+         "galleryEnabled": {
+          "type": "boolean"
+         },
+         "arenaTaskVersionId": {
+          "type": "integer"
+         },
+         "hasArenaTaskVersionId": {
+          "type": "boolean"
+         },
+         "galleryCardSize": {
+          "type": "string",
+          "enum": [
+           "Unspecified",
+           "ExtraSmall",
+           "Small",
+           "Medium",
+           "Large"
+          ]
+         },
+         "expandArtifacts": {
+          "type": "boolean"
+         },
+         "showVoteCounts": {
+          "type": "boolean"
+         },
+         "votesTaskVersionId": {
+          "type": "integer"
+         },
+         "hasVotesTaskVersionId": {
+          "type": "boolean"
+         },
+         "voteCount": {
+          "type": "integer"
+         },
+         "hasVoteCount": {
+          "type": "boolean"
+         }
+        }
+       },
+       "updateMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "update_dataset_metadata",
+   "description": "Update the metadata for a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "datasetSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "settings": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "titleNullable": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "subtitleNullable": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "descriptionNullable": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "expectedUpdateFrequencyNullable": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "userSpecifiedSourcesNullable": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasImage": {
+          "type": "boolean"
+         },
+         "keywordsSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         },
+         "licensesSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "object",
+           "properties": {
+            "nameNullable": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "hasName": {
+             "type": "boolean"
+            }
+           }
+          }
+         },
+         "collaboratorsSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "object",
+           "properties": {
+            "usernameNullable": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "groupSlugNullable": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "username": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "hasUsername": {
+             "type": "boolean"
+            },
+            "groupSlug": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "hasGroupSlug": {
+             "type": "boolean"
+            },
+            "role": {
+             "type": "string",
+             "enum": [
+              "Unspecified",
+              "Reader",
+              "Writer",
+              "Owner",
+              "Admin"
+             ]
+            },
+            "collaboratorTypeCase": {
+             "type": "string",
+             "enum": [
+              "None",
+              "Username",
+              "GroupSlug"
+             ]
+            }
+           }
+          }
+         },
+         "dataSetter": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "object",
+           "properties": {
+            "descriptionNullable": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "columnsSetter": {
+             "type": [
+              "array",
+              "null"
+             ],
+             "items": {
+              "type": "object",
+              "properties": {
+               "descriptionNullable": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "typeNullable": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "name": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "description": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "hasDescription": {
+                "type": "boolean"
+               },
+               "type": {
+                "type": [
+                 "string",
+                 "null"
+                ]
+               },
+               "hasType": {
+                "type": "boolean"
+               }
+              }
+             }
+            },
+            "name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "description": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "hasDescription": {
+             "type": "boolean"
+            },
+            "totalBytes": {
+             "type": "integer"
+            },
+            "columns": {
+             "type": [
+              "array",
+              "null"
+             ],
+             "items": {
+              "$ref": "#/properties/request/properties/settings/properties/dataSetter/items/properties/columnsSetter/items"
+             }
+            }
+           }
+          }
+         },
+         "title": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasTitle": {
+          "type": "boolean"
+         },
+         "subtitle": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasSubtitle": {
+          "type": "boolean"
+         },
+         "description": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasDescription": {
+          "type": "boolean"
+         },
+         "isPrivate": {
+          "type": "boolean"
+         },
+         "keywords": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         },
+         "licenses": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "$ref": "#/properties/request/properties/settings/properties/licensesSetter/items"
+          }
+         },
+         "collaborators": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "$ref": "#/properties/request/properties/settings/properties/collaboratorsSetter/items"
+          }
+         },
+         "data": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "$ref": "#/properties/request/properties/settings/properties/dataSetter/items"
+          }
+         },
+         "expectedUpdateFrequency": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasExpectedUpdateFrequency": {
+          "type": "boolean"
+         },
+         "userSpecifiedSources": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hasUserSpecifiedSources": {
+          "type": "boolean"
+         },
+         "image": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "hasToken": {
+            "type": "boolean"
+           },
+           "cropRectanglesSetter": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "object",
+             "properties": {
+              "titleNullable": {
+               "type": [
+                "string",
+                "null"
+               ]
+              },
+              "title": {
+               "type": [
+                "string",
+                "null"
+               ]
+              },
+              "hasTitle": {
+               "type": "boolean"
+              },
+              "top": {
+               "type": "integer"
+              },
+              "left": {
+               "type": "integer"
+              },
+              "width": {
+               "type": "integer"
+              },
+              "height": {
+               "type": "integer"
+              }
+             }
+            }
+           },
+           "token": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "cropRectangles": {
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "$ref": "#/properties/request/properties/settings/properties/image/properties/cropRectanglesSetter/items"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "update_model",
+   "description": "Update a model.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "subtitleNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "descriptionNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "provenanceSourcesNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "subtitle": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasSubtitle": {
+        "type": "boolean"
+       },
+       "isPrivate": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasDescription": {
+        "type": "boolean"
+       },
+       "publishTime": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "seconds": {
+          "type": "integer"
+         },
+         "nanos": {
+          "type": "integer"
+         }
+        }
+       },
+       "provenanceSources": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasProvenanceSources": {
+        "type": "boolean"
+       },
+       "updateMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "update_model_variation",
+   "description": "Update a model variation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "fineTunableNullable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "licenseNameNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelInstanceTypeNullable": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "Unspecified",
+         "BaseModel",
+         "KaggleVariant",
+         "ExternalVariant",
+         null
+        ]
+       },
+       "baseModelInstanceNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "externalBaseModelUrlNullable": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "trainingDataSetter": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "ownerSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "modelSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "framework": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "TensorFlow1",
+         "TensorFlow2",
+         "TfLite",
+         "TfJs",
+         "PyTorch",
+         "Jax",
+         "Coral",
+         "ScikitLearn",
+         "Mxnet",
+         "Onnx",
+         "Keras",
+         "Api",
+         "Other",
+         "Flax",
+         "Pax",
+         "Transformers",
+         "MaxText",
+         "GemmaCpp",
+         "Ggml",
+         "TensorRtLlm",
+         "Gguf",
+         "Triton",
+         "Vllm"
+        ]
+       },
+       "instanceSlug": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "overview": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "usage": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "fineTunable": {
+        "type": "boolean"
+       },
+       "hasFineTunable": {
+        "type": "boolean"
+       },
+       "trainingData": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "updateMask": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "paths": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "licenseName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasLicenseName": {
+        "type": "boolean"
+       },
+       "modelInstanceType": {
+        "type": "string",
+        "enum": [
+         "Unspecified",
+         "BaseModel",
+         "KaggleVariant",
+         "ExternalVariant"
+        ]
+       },
+       "hasModelInstanceType": {
+        "type": "boolean"
+       },
+       "baseModelInstance": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasBaseModelInstance": {
+        "type": "boolean"
+       },
+       "externalBaseModelUrl": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hasExternalBaseModelUrl": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  },
+  {
+   "name": "upload_dataset_file",
+   "description": "Upload a file to a dataset.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "request": {
+      "type": "object",
+      "properties": {
+       "fileName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "contentLength": {
+        "type": "integer"
+       },
+       "lastModifiedEpochSeconds": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "required": [
+     "request"
+    ]
+   }
+  }
+ ]
+}

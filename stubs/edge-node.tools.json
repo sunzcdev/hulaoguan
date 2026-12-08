@@ -1,0 +1,68 @@
+{
+ "server": "edge-node",
+ "tools": [
+  {
+   "name": "edge_analyze",
+   "description": "stub tool edge-node:edge_analyze (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_click_element",
+   "description": "stub tool edge-node:edge_click_element (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_health",
+   "description": "stub tool edge-node:edge_health (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_read_screen",
+   "description": "stub tool edge-node:edge_read_screen (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_screenshot",
+   "description": "stub tool edge-node:edge_screenshot (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_stream_status",
+   "description": "stub tool edge-node:edge_stream_status (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  },
+  {
+   "name": "edge_type_text",
+   "description": "stub tool edge-node:edge_type_text (name from presets allow-list; real inputSchema pending real integration)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+   }
+  }
+ ]
+}

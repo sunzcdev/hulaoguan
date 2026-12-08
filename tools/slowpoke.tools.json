@@ -1,0 +1,1 @@
+{"server":"slowpoke","tools":[{"description":"slowpoke test tool one","inputSchema":{"properties":{},"type":"object"},"name":"slow_echo"},{"description":"slowpoke test tool two","inputSchema":{"properties":{},"type":"object"},"name":"slow_ping"},{"description":"slowpoke test tool three","inputSchema":{"properties":{},"type":"object"},"name":"slow_noop"}]}

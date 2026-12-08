@@ -1,0 +1,168 @@
+# Rust MCP gateway: musl static builds (x86_64 + aarch64).
+#
+# Recipe mirrors the locally verified build (deploy/stage5-report-20261207.md
+# §1.1): zig 0.15.1 cross toolchain, wrappers that drop cc-rs/rustc's
+# --target=<rust-triple> (zig rejects the "unknown" vendor field),
+# RUSTFLAGS="--cfg tokio_unstable -C link-self-contained=no" (fixes the
+# duplicate _start link error), cargo --release --locked --target <triple>.
+# CI builds only; it never deploys. Successful runs publish both binaries
+# to a per-commit GitHub Release (tag ci-<short-sha>) for pull-only
+# retrieval by the family nodes.
+name: Build musl binaries
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: build-${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            zig_target: x86_64-linux-musl
+            artifact: rust-mcp-gateway-x86_64-musl
+          - target: aarch64-unknown-linux-musl
+            zig_target: aarch64-linux-musl
+            artifact: rust-mcp-gateway-aarch64-musl
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.92.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+            | sh -s -- -y --default-toolchain 1.92.0 --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          rustup target add "${{ matrix.target }}"
+
+      - name: Cache cargo registry and target dir
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/${{ matrix.target }}
+          key: musl-${{ matrix.target }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Install zig 0.15.1
+        run: |
+          ZIG_DIR="$HOME/zig-0.15.1"
+          if [ ! -x "$ZIG_DIR/zig" ]; then
+            curl -fsSL -o /tmp/zig.tar.xz \
+              https://ziglang.org/download/0.15.1/zig-x86_64-linux-0.15.1.tar.xz
+            mkdir -p "$ZIG_DIR"
+            tar -xJf /tmp/zig.tar.xz -C "$ZIG_DIR" --strip-components=1 --no-same-owner
+          fi
+          "$ZIG_DIR/zig" version
+
+      - name: Generate musl wrappers
+        run: |
+          mkdir -p ci/bin
+          T="${{ matrix.zig_target }}"
+          cat > "ci/bin/$T-cc" <<EOF
+          #!/bin/sh
+          ZIG="\$HOME/zig-0.15.1/zig"
+          f=""
+          for a in "\$@"; do case "\$a" in --target=*) continue;; esac; f="\$f \$a"; done
+          # shellcheck disable=SC2086
+          exec \$ZIG cc -target $T \$f
+          EOF
+          cat > "ci/bin/$T-cxx" <<EOF
+          #!/bin/sh
+          ZIG="\$HOME/zig-0.15.1/zig"
+          f=""
+          for a in "\$@"; do case "\$a" in --target=*) continue;; esac; f="\$f \$a"; done
+          # shellcheck disable=SC2086
+          exec \$ZIG c++ -target $T \$f
+          EOF
+          cat > "ci/bin/$T-ar" <<EOF
+          #!/bin/sh
+          exec "\$HOME/zig-0.15.1/zig" ar "\$@"
+          EOF
+          cat > "ci/bin/$T-ranlib" <<EOF
+          #!/bin/sh
+          exec "\$HOME/zig-0.15.1/zig" ranlib "\$@"
+          EOF
+          chmod +x "ci/bin/$T"-*
+          ls -l ci/bin/
+
+      - name: Build
+        env:
+          RUSTFLAGS: "--cfg tokio_unstable -C link-self-contained=no"
+        run: |
+          T="${{ matrix.zig_target }}"
+          case "$T" in
+            x86_64-*)
+              export CC_x86_64_unknown_linux_musl="$PWD/ci/bin/$T-cc"
+              export CXX_x86_64_unknown_linux_musl="$PWD/ci/bin/$T-cxx"
+              export AR_x86_64_unknown_linux_musl="$PWD/ci/bin/$T-ar"
+              export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER="$PWD/ci/bin/$T-cc"
+              ;;
+            aarch64-*)
+              export CC_aarch64_unknown_linux_musl="$PWD/ci/bin/$T-cc"
+              export CXX_aarch64_unknown_linux_musl="$PWD/ci/bin/$T-cxx"
+              export AR_aarch64_unknown_linux_musl="$PWD/ci/bin/$T-ar"
+              export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER="$PWD/ci/bin/$T-cc"
+              ;;
+          esac
+          cargo build --release --locked --target "${{ matrix.target }}"
+
+      - name: Verify binary
+        run: |
+          BIN="target/${{ matrix.target }}/release/rust-mcp-gateway"
+          file "$BIN"
+          ldd "$BIN" || true
+          ls -l "$BIN"
+          md5sum "$BIN"
+          test "$(stat -c%s "$BIN")" -lt 52428800
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: target/${{ matrix.target }}/release/rust-mcp-gateway
+          if-no-files-found: error
+
+  release:
+    name: release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish per-commit release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ci-$(echo "$GITHUB_SHA" | cut -c1-7)"
+          ls -l artifacts/rust-mcp-gateway-x86_64-musl/ artifacts/rust-mcp-gateway-aarch64-musl/
+          md5sum artifacts/rust-mcp-gateway-x86_64-musl/rust-mcp-gateway \
+                 artifacts/rust-mcp-gateway-aarch64-musl/rust-mcp-gateway
+          # The two binaries share the basename `rust-mcp-gateway`;
+          # uploading both under that name makes the second upload
+          # fail with HTTP 404 (release assets must have unique names).
+          # Copy each to a distinct name first, then upload the copies.
+          cp artifacts/rust-mcp-gateway-x86_64-musl/rust-mcp-gateway \
+             artifacts/rust-mcp-gateway-x86_64-musl/rust-mcp-gateway-x86_64-musl
+          cp artifacts/rust-mcp-gateway-aarch64-musl/rust-mcp-gateway \
+             artifacts/rust-mcp-gateway-aarch64-musl/rust-mcp-gateway-aarch64-musl
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete "$TAG" -y --cleanup-tag
+          fi
+          gh release create "$TAG" \
+            --title "CI build $TAG" \
+            --notes "Automated musl static build from commit $GITHUB_SHA (x86_64 + aarch64)." \
+            "artifacts/rust-mcp-gateway-x86_64-musl/rust-mcp-gateway-x86_64-musl" \
+            "artifacts/rust-mcp-gateway-aarch64-musl/rust-mcp-gateway-aarch64-musl"

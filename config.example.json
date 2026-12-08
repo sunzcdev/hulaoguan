@@ -1,0 +1,1 @@
+{"mcpServers":{"echo":{"command":"./target/release/echo-downstream","tags":["default"],"type":"stdio"},"github":{"args":["--tools","stubs/github.tools.json"],"command":"./target/release/stub-downstream","tags":["github"],"type":"stdio"},"search":{"headers":{"Authorization":"Bearer <token>"},"tags":["search"],"type":"http","url":"http://127.0.0.1:9103/mcp"}}}
