@@ -1,72 +1,37 @@
-# Hulaoguan — a Rust MCP gateway
+# Hulaoguan（虎牢关）—— 一个 Rust MCP 网关
 
-Hulaoguan (虎牢关) is a self-built MCP gateway in Rust. It sits in front of
-a fleet of downstream MCP servers and exposes them as one Streamable HTTP
-endpoint, with per-client presets, OAuth 2.1 authentication, Tailscale
-identity authentication, and session management.
+Hulaoguan（虎牢关）是自研的 Rust MCP 网关。它坐在一组下游 MCP 服务器前面，把它们聚合成一个 Streamable HTTP 端点，支持按客户端划分的预设、OAuth 2.1 鉴权、Tailscale 身份鉴权和会话管理。
 
-It was built to replace a Node.js gateway that froze under load: in a
-head-to-head run, this gateway served 60,000 requests with zero freezes
-while the old gateway froze most of the time. The gateway is a single
-static binary (musl), under 50 MB, with no runtime dependencies.
+它是为了替换一个负载下一再冻住的 Node.js 网关而建的：同场对比中，本网关跑了 60,000 次请求、零冻住，而旧网关多数时间都在冻住。网关是单个静态二进制（musl），不到 50 MB，没有运行时依赖。
 
-> Status: v0.1.0 is the first public release. It covers stages 0–5 below:
-> aggregation, OAuth, Tailscale auth, sessions, hardening, and a production
-> cutover. The design, stage plans, and acceptance reports that led here
-> are summarized in `CHANGELOG.md` and `docs/HISTORY.md`; the day-to-day
-> working notes of the original build are intentionally not included.
+> 状态：当前版本 v0.1.1（全中文，见上）。v0.1.0 是首个公开版本，覆盖下面阶段 0–5：聚合、OAuth、Tailscale 鉴权、会话、加固与生产切流。走到这里的设计、阶段计划与验收报告见 `CHANGELOG.md` 与 `docs/HISTORY.md`；原始构建过程的工作笔记有意不收录。
 
-## What it does
+## 功能
 
-- **Aggregates downstream MCP servers** — stdio and HTTP downstreams are
-  connected in parallel at startup and merged into one tool directory.
-  Tool names are advertised as `server.tool`; allow-lists keep the
-  original `server:tool` form.
-- **Presets filter what a client sees** — a `?preset=` query selects a
-  preset; each preset is a tag query plus an optional tool allow-list.
-  A client that asks for a preset it was not granted gets an empty
-  directory (initialize succeeds, `tools/list` returns zero tools).
-- **OAuth 2.1 server** — PKCE authorization-code flow, hand-written
-  storage and consent. It issues access tokens, not identity tokens:
-  there is no `id_token` and no userinfo endpoint.
-- **Two authentication paths, never mixed** — a request that carries an
-  `Authorization` header is checked as a Bearer token only; a request
-  without one is checked by Tailscale identity only (peer IP from the
-  socket, resolved through the local `tailscaled` whois API). A bad
-  Bearer token is rejected outright and never falls back to Tailscale.
-  Any authentication failure closes the request (fail-closed).
-- **Tailscale identity** — the peer IP is mapped to a MagicDNS short
-  name and stable node id, looked up in a mapping file that grants
-  `tag:` scopes (which presets' tags a client may see) and `preset:`
-  scopes (which presets it may ask for). The mapping file is re-read
-  when it changes; whois answers are cached for 60 seconds.
-- **Sessions** — each session is journaled to disk (one file per
-  session), with a 30-minute TTL, cleanup every 60 seconds, and a
-  capacity of 1024 live sessions. Past capacity, a new `initialize`
-  gets a `503` with code `-32000` instead of hanging.
-- **Safety valves** — a single `tools/call` times out after 5 seconds;
-  a downstream that fails 3 times is tripped open for 30 seconds.
-  Chunked (`Transfer-Encoding: chunked`) whois bodies are decoded
-  (RFC 9112 §7.1); malformed framing fails closed.
+- **聚合下游 MCP 服务器** —— 启动时并行连接 stdio 与 HTTP 下游，合并成一个工具目录。工具名对外广告为 `server.tool`；allow-list 保持原来的 `server:tool` 形式。
+- **预设决定客户端能看到什么** —— `?preset=` 查询参数选择预设；每个预设是一条 tag 查询加可选的工具 allow-list。客户端要了一个没授给它的预设，得到的是空目录（initialize 成功，`tools/list` 返回 0 个工具）。
+- **OAuth 2.1 服务端** —— PKCE 授权码流程，存储与授权同意页均为手写。它只发访问令牌，不发身份令牌：没有 `id_token`，也没有 userinfo 端点。
+- **两条鉴权路径，绝不混用** —— 带 `Authorization` 头的请求只按 Bearer 令牌校验；不带头的请求只按 Tailscale 身份校验（peer IP 取自 socket，经本地 `tailscaled` whois API 解析）。坏的 Bearer 令牌直接拒绝，绝不回落到 Tailscale。任何鉴权失败都关闭请求（fail-closed）。
+- **Tailscale 身份** —— peer IP 映射到 MagicDNS 短名与稳定节点 id，在映射文件里查：映射文件授予 `tag:` 作用域（客户端能看到哪些预设的 tag）与 `preset:` 作用域（能要哪些预设）。映射文件变了就重读；whois 应答缓存 60 秒。
+- **会话** —— 每个会话落盘记日志（每会话一个文件），TTL 30 分钟，每 60 秒清理一次，容量 1024 个存活会话。超过容量后，新的 `initialize` 返回 `503`、错误码 `-32000`，而不是挂住。
+- **安全阀** —— 单次 `tools/call` 5 秒超时；一个下游连续失败 3 次就熔断 30 秒。分块（`Transfer-Encoding: chunked`）whois 响应体按 RFC 9112 §7.1 解码；分帧格式不对就fail-closed。
 
-## Quickstart
+## 快速上手
 
-Requires Rust 1.92.0 (pinned in CI; `rustup` toolchain `1.92.0`).
+需要 Rust 1.92.0（CI 中钉死；`rustup` 工具链 `1.92.0`）。
 
 ```bash
 cargo build --release
 ```
 
-The build needs `RUSTFLAGS="--cfg tokio_unstable"` (tokio-console
-diagnostics are compiled in; without the flag the binary panics at
-startup):
+构建需要 `RUSTFLAGS="--cfg tokio_unstable"`（tokio-console 诊断是编译进去的；不加这个 flag，二进制启动即 panic）：
 
 ```bash
 RUSTFLAGS="--cfg tokio_unstable" cargo build --release --locked
 ./target/release/rust-mcp-gateway --help
 ```
 
-Run it:
+运行：
 
 ```bash
 ./target/release/rust-mcp-gateway \
@@ -75,29 +40,19 @@ Run it:
   --host 127.0.0.1 --port 18080 --no-auth
 ```
 
-Then, from another terminal, check it answers:
+然后另开一个终端，确认它在应答：
 
 ```bash
 curl -s http://127.0.0.1:18080/health
 ```
 
-`/health` is public. Everything else requires a session: send an MCP
-`initialize` first, then `tools/list` and `tools/call` on the same
-session. The `tests/` directory has a minimal standard-library-only
-client (`mcp_client.py`) that does exactly that.
+`/health` 是公开的。除此之外都需要一个会话：先发 MCP `initialize`，再在同一个会话上发 `tools/list` 与 `tools/call`。`tests/` 目录里有一个只用标准库的最小客户端（`mcp_client.py`），做的正是这件事。
 
-`--no-auth` turns the Bearer gate off; it is for local try-out only.
-With auth on (the default), every MCP request needs a Bearer token:
-on first boot the gateway writes a random operator password to
-`data-oauth-<port>/admin-bootstrap.json` (0600). Log in as `operator`
-with it at `POST /admin/api/session/login`, then run the OAuth 2.1
-flow (dynamic client registration → authorize → consent → token);
-`tests/oauth_client.py` implements the whole flow against a running
-gateway.
+`--no-auth` 关闭 Bearer 门禁，仅供本地试用。鉴权开启时（默认），每个 MCP 请求都需要 Bearer 令牌：首次启动时，网关把随机生成的 operator 口令写进 `data-oauth-<port>/admin-bootstrap.json`（0600）。用它以 `operator` 身份登录 `POST /admin/api/session/login`，再走 OAuth 2.1 流程（动态客户端注册 → 授权 → 授权同意 → 换令牌）；`tests/oauth_client.py` 对着运行中的网关实现了完整流程。
 
-## Configuration
+## 配置
 
-### Downstreams — `config.example.json`
+### 下游 —— `config.example.json`
 
 ```json
 {
@@ -123,14 +78,12 @@ gateway.
 }
 ```
 
-- `type` is `"stdio"` or `"http"`.
-- stdio downstreams take `command`, `args`, and optional `env`.
-- HTTP downstreams take `url` and optional static `headers`.
-- `tags` decide which presets can see the downstream. Keep real
-  credentials out of this file: the example ships with placeholders,
-  and the real file is git-ignored.
+- `type` 是 `"stdio"` 或 `"http"`。
+- stdio 下游接受 `command`、`args` 与可选的 `env`。
+- HTTP 下游接受 `url` 与可选的静态 `headers`。
+- `tags` 决定哪些预设能看到该下游。真实凭据不要写进这个文件：示例自带占位符，真实文件已加入 git-ignored。
 
-### Presets — `presets.example.json`
+### 预设 —— `presets.example.json`
 
 ```json
 {
@@ -145,14 +98,11 @@ gateway.
 }
 ```
 
-A preset selects downstreams by tag and may narrow further with a
-tool allow-list. Clients are granted presets by the auth layer
-(Bearer scopes or the Tailscale mapping file); an ungranted preset
-yields an empty tool list, not an error.
+预设按 tag 选择下游，还可以用工具 allow-list 进一步收窄。客户端的预设由鉴权层授予（Bearer 作用域或 Tailscale 映射文件）；没授到的预设返回空工具列表，不是报错。
 
-### Tailscale auth — mapping file
+### Tailscale 鉴权 —— 映射文件
 
-Enable it with:
+这样开启：
 
 ```bash
 ./target/release/rust-mcp-gateway \
@@ -163,8 +113,7 @@ Enable it with:
   --tailscale-socket /var/run/tailscale/tailscaled.sock
 ```
 
-The mapping file maps a node short name or stable id to a client id
-and scopes:
+映射文件把节点短名或稳定 id 映射到客户端 id 与作用域：
 
 ```json
 {
@@ -178,73 +127,54 @@ and scopes:
 }
 ```
 
-Without `--enable-tailscale-auth`, requests without an `Authorization`
-header are rejected with `401 Missing Authorization header` (the
-stage-2 behaviour is preserved). Bind to an internal address only;
-never bind `0.0.0.0` for a production gateway.
+不加 `--enable-tailscale-auth` 时，不带 `Authorization` 头的请求会被以 `401 Missing Authorization header` 拒绝（保留阶段 2 的行为）。只绑定内网地址；生产网关绝不要绑定 `0.0.0.0`。
 
-## Stages (what was built, in order)
+## 阶段（按构建顺序）
 
-| Stage | What landed |
+| 阶段 | 落地内容 |
 |---|---|
-| 0 — Skeleton | Single stdio echo downstream, Streamable HTTP, `initialize` + `tools/list` + `tools/call` passthrough, no auth. Acceptance target: gateway overhead p50 < 50 ms. |
-| 1 — Aggregation | Parallel downstream connect, merged tool directory, preset/tag filtering, config loading, 5 s call timeout, 3-failure/30 s circuit breaker. |
-| 2 — OAuth server | OAuth 2.1 with PKCE, token storage, consent, admin endpoints. No `id_token`, no userinfo. |
-| 3 — Tailscale auth | Whois over the local `tailscaled` socket (2 s timeout), short-name normalization, 60 s cache, mapping-file reload, header-presence branching, fail-closed. |
-| 4 — Sessions | Journal-backed session store, 1800 s TTL, 60 s cleanup, 1024-session capacity gate (`503`, `-32000`), per-session audit note. |
-| 5 — Hardening & cutover | musl static builds (x86_64 + aarch64, CI), peer verification against the old gateway (tool counts, session lifecycle, capacity), chunked whois decoding fix, production cutover. |
+| 0 — 骨架 | 单个 stdio echo 下游，Streamable HTTP，`initialize` + `tools/list` + `tools/call` 直通，无鉴权。验收目标：网关开销 p50 < 50 ms。 |
+| 1 — 聚合 | 并行连接下游、合并工具目录、预设/tag 过滤、配置加载、单次调用 5 秒超时、连续失败 3 次熔断 30 秒。 |
+| 2 — OAuth 服务端 | OAuth 2.1 与 PKCE、令牌存储、授权同意、管理端点。无 `id_token`，无 userinfo。 |
+| 3 — Tailscale 鉴权 | 经本地 `tailscaled` socket 做 whois（2 秒超时）、短名规范化、60 秒缓存、映射文件重读、按 header 有无分支、fail-closed。 |
+| 4 — 会话 | 落盘记日志的会话存储、1800 秒 TTL、60 秒清理、1024 会话容量门（`503`，`-32000`）、每会话审计备注。 |
+| 5 — 加固与切流 | musl 静态构建（x86_64 + aarch64，CI），与旧网关逐项对照验证（工具数量、会话生命周期、容量），分块 whois 解码修法，生产切流。 |
 
-The acceptance bar the project holds itself to: `tools/list` p50
-< 50 ms and p99 < 200 ms, one call's overhead p50 < 100 ms, any
-request over 5 s counts as frozen, steady-state RSS < 1 GB growing
-< 50 MB/hour.
+本项目对自己的验收线：`tools/list` p50 < 50 ms、p99 < 200 ms，单次调用开销 p50 < 100 ms，任何超过 5 秒的请求都算冻住，稳态 RSS < 1 GB、增长 < 50 MB/小时。
 
-## Tests
+## 测试
 
 ```bash
-# Unit tests (including the chunked-body decoder cases)
+# 单元测试（含分块响应体解码器的用例）
 RUSTFLAGS="--cfg tokio_unstable" cargo test --release --locked --offline
 
-# Acceptance clients (build first, then point at a running gateway)
+# 验收客户端（先构建，再指向运行中的网关）
 ./target/release/acceptance-test --url http://127.0.0.1:18080 --n 200
 ./target/release/acceptance-test-stage1 --url http://127.0.0.1:18081
 ```
 
-`tests/mcp_client.py` is a minimal standard-library-only client;
-`tests/probe_latency.py` measures latency against a running gateway.
-`tools/fake_tailscaled.py` is a fake tailscaled for testing Tailscale
-auth without a tailnet. Stub tool lists live in `stubs/`; they are
-placeholder schemas except for the tool names, which are real.
+`tests/mcp_client.py` 是只用标准库的最小客户端；`tests/probe_latency.py` 用于对着运行中的网关测延迟。`tools/fake_tailscaled.py` 是测试 Tailscale 鉴权用的假 tailscaled，不用真 tailnet。桩工具列表在 `stubs/` 里；除工具名是真实的之外，都是占位 schema。
 
-## Static builds (CI)
+## 静态构建（CI）
 
-`.github/workflows/build-musl.yml` builds both targets on every push
-to `main` (zig 0.15.1 cross toolchain, `cargo build --release
---locked --target <triple>`), verifies each binary (static, < 50 MB),
-and publishes both to a per-commit release (`ci-<short-sha>`).
-Artifacts are named `rust-mcp-gateway-x86_64-musl` and
-`rust-mcp-gateway-aarch64-musl`.
+`.github/workflows/build-musl.yml` 在每次推送到 `main` 时构建两个目标（zig 0.15.1 交叉工具链，`cargo build --release --locked --target <triple>`），逐个验证二进制（静态、< 50 MB），并发布到每次提交的 release（`ci-<short-sha>`）。产物名为 `rust-mcp-gateway-x86_64-musl` 与 `rust-mcp-gateway-aarch64-musl`。
 
-To build the same binaries locally, see `docs/HISTORY.md` §1.1 for
-the exact recipe (zig wrappers, `RUSTFLAGS`, and the three pitfalls:
-32-bit musl-gcc segfaults, zig rejecting Rust triples, and the
-duplicate `_start` link error).
+要在本地构建同样的二进制，精确步骤见 `docs/HISTORY.md` §1.1（zig 包装器、`RUSTFLAGS` 与三个坑：32 位 musl-gcc 段错误、zig 拒绝 Rust triple、重复的 `_start` 链接错误）。
 
-## Repository layout
+## 仓库布局
 
-| Path | What it is |
+| 路径 | 内容 |
 |---|---|
-| `src/` | Gateway: `main.rs` (CLI, layers), `config.rs`, `downstream.rs`, `oauth/` (server, Tailscale auth, sessions, rate limiting) |
-| `src/bin/` | `echo-downstream`, `stub-downstream`, `acceptance-test`, `acceptance-test-stage1` |
-| `config.example.json`, `presets.example.json` | Example configs (copy and fill in your own) |
-| `stubs/`, `stubs-real/` | Stub tool lists for the acceptance suites |
-| `tests/` | Minimal clients and probes |
-| `tools/` | Fake tailscaled for testing, slowpoke stub |
-| `.github/workflows/build-musl.yml` | musl CI (x86_64 + aarch64) |
-| `SPEC.md` | Design spec, stages 0–4 (generic examples; no production values) |
-| `docs/HISTORY.md` | Condensed build history: how each stage was verified |
+| `src/` | 网关：`main.rs`（CLI、分层）、`config.rs`、`downstream.rs`、`oauth/`（服务端、Tailscale 鉴权、会话、限流） |
+| `src/bin/` | `echo-downstream`、`stub-downstream`、`acceptance-test`、`acceptance-test-stage1` |
+| `config.example.json`、`presets.example.json` | 示例配置（复制后填自己的） |
+| `stubs/`、`stubs-real/` | 验收套件用的桩工具列表 |
+| `tests/` | 最小客户端与探针 |
+| `tools/` | 测试用假 tailscaled、slowpoke 桩 |
+| `.github/workflows/build-musl.yml` | musl CI（x86_64 + aarch64） |
+| `SPEC.md` | 设计规范，阶段 0–4（通用示例，不含生产值） |
+| `docs/HISTORY.md` | 精简构建历史：每个阶段如何验证 |
 
-## License
+## 许可证
 
-Apache License 2.0 — see `LICENSE`. Contributions are accepted under
-the same license.
+Apache License 2.0 —— 见 `LICENSE`。贡献按同一许可证接受。

@@ -1,105 +1,58 @@
-# Build history (condensed)
+# 构建历史（精简版）
 
-How Hulaoguan was built, stage by stage, and how each stage was
-verified. This is the short public record; the original working
-notes (per-stage plans, progress logs, delivery reports, migration
-runbooks) are not published.
+Hulaoguan 如何一步步建成、每个阶段如何验证。这是简短的公开记录；原始工作笔记（各阶段计划、进度日志、交付报告、迁移 runbook）不公开。
 
-## Acceptance bar
+## 验收线
 
-The bar the project holds itself to, set before stage 0:
+本项目对自己的验收线，阶段 0 之前已定：
 
-- `tools/list` p50 < 50 ms, p99 < 200 ms.
-- One call's overhead p50 < 100 ms.
-- Any single request over 5 s counts as frozen.
-- Steady-state RSS < 1 GB, growth < 50 MB/hour.
+- `tools/list` p50 < 50 ms，p99 < 200 ms。
+- 单次调用开销 p50 < 100 ms。
+- 任何单次请求超过 5 秒都算冻住。
+- 稳态 RSS < 1 GB，增长 < 50 MB/小时。
 
-## Stage 0 — Skeleton (2026-12-06)
+## 阶段 0 — 骨架（2026-12-06）
 
-One stdio echo downstream, Streamable HTTP, `initialize` +
-`tools/list` + `tools/call` passthrough, no auth. Verified
-end-to-end against the echo downstream, with gateway overhead
-measured against a direct-connect baseline (both numbers reported,
-not just one).
+单个 stdio echo 下游、Streamable HTTP、`initialize` + `tools/list` + `tools/call` 直通，无鉴权。对着 echo 下游端到端验证，网关开销与直连下游的基线对照测量（两个数都报，不只报一个）。
 
-Foundation decisions: tower-mcp `=0.30.2` (pinned, not chased),
-tokio + axum, Rust 1.92.0. One early finding shaped the design:
-in 0.30.2 `McpProxy` can only be served over stdio, while
-`HttpTransport` only takes `McpRouter` — so stage 0 forwards
-through a router instead of a proxy.
+地基决策：tower-mcp `=0.30.2`（钉死，不追新）、tokio + axum、Rust 1.92.0。一个早期发现影响了设计：0.30.2 里 `McpProxy` 只能经 stdio 提供服务，而 `HttpTransport` 只接受 `McpRouter`——所以阶段 0 经路由器转发，而不是经代理。
 
-## Stage 1 — Aggregation (2026-12-06)
+## 阶段 1 — 聚合（2026-12-06）
 
-Twelve stub downstreams aggregated in parallel, preset/tag
-filtering, config loading, 5 s call timeout, 3-failure/30 s
-circuit breaker. Verified with stub tool lists (tool names real,
-schemas placeholder, except one downstream whose 76-tool list was
-pulled without credentials). A tower-mcp quirk found here:
-advertised tool names may not contain `:`, so the gateway
-advertises `server.tool` while allow-lists keep `server:tool`.
+12 个桩下游并行聚合、预设/tag 过滤、配置加载、单次调用 5 秒超时、失败 3 次熔断 30 秒。用桩工具列表验证（工具名是真实的，schema 是占位，只有一个下游的 76 个工具列表是无凭据拉到的）。这里发现一个 tower-mcp 的怪癖：广告的工具名里不能含 `:`，所以网关广告 `server.tool`，而 allow-list 保持 `server:tool`。
 
-## Stage 2 — OAuth server (2026-12-06)
+## 阶段 2 — OAuth 服务端（2026-12-06）
 
-OAuth 2.1 with PKCE. The `oauth2` crate supplies only the
-protocol skeleton (PKCE types, client/token newtypes); storage
-and consent are hand-written. Deliberately no `openidconnect`:
-the flow issues no `id_token` and has no userinfo endpoint.
+OAuth 2.1 与 PKCE。`oauth2` crate 只提供协议骨架（PKCE 类型、客户端/令牌 newtype）；存储与授权同意均为手写。特意不拉 `openidconnect`：流程不发 `id_token`，也没有 userinfo 端点。
 
-## Stage 3 — Tailscale identity auth (2026-12-06)
+## 阶段 3 — Tailscale 身份鉴权（2026-12-06）
 
-Whois over the local `tailscaled` Unix socket (2 s timeout),
-short-name normalization, 60 s cache, mapping-file reload on
-change. The branching rule is by header *presence*, not by
-validation result: a request with an `Authorization` header is
-Bearer-only, without one it is Tailscale-only. Verified with a
-fake `tailscaled` and a 9-round, 19-case self-test (including
-bad-Bearer-must-401 and must-never-fall-back cases).
+经本地 `tailscaled` Unix socket 做 whois（2 秒超时）、短名规范化、60 秒缓存、映射文件变了就重读。分支规则按 header 的*有无*，不按校验结果：带 `Authorization` 头的请求只走 Bearer，不带头的只走 Tailscale。用假 `tailscaled` 与 9 轮 19 个用例的自测验证（含坏 Bearer 必须 401、绝不回落的用例）。
 
-## Stage 4 — Sessions (2026-12-06)
+## 阶段 4 — 会话（2026-12-06）
 
-Journal-backed session store (one file per session, write-through
-memory map). The capacity count reads the live registry's length,
-not a self-incrementing counter — the old gateway's counter only
-ever grew and filled up in about five hours. Verified 8/8 by the
-implementer (lifecycle, capacity, expiry, cancel, counts) and
-independently re-verified before deployment.
+落盘记日志的会话存储（每会话一个文件，直写内存映射）。容量计数读存活注册表的长度，不用自增计数器——旧网关的计数器只增不减，约 5 小时就满了。实现者自验 8/8（生命周期、容量、过期、取消、计数），部署前又独立复验过。
 
-## Stage 5 — Hardening, peer verification, cutover (2026-12-07)
+## 阶段 5 — 加固、逐项对照验证、切流（2026-12-07）
 
-### 1.1 musl static builds (the recipe)
+### 1.1 musl 静态构建（步骤）
 
-- Toolchain: zig 0.15.1, downloaded by CI. Wrappers filter the
-  `--target=<rust-triple>` flag out of what cc-rs/rustc pass,
-  because zig rejects the `unknown` vendor field.
-- `RUSTFLAGS="--cfg tokio_unstable -C link-self-contained=no"`
-  (`--cfg tokio_unstable` is required at runtime;
-  `-C link-self-contained=no` fixes the duplicate `_start` link
-  error).
+- 工具链：zig 0.15.1，由 CI 下载。包装器把 cc-rs/rustc 传来的 `--target=<rust-triple>` 参数过滤掉，因为 zig 拒绝 `unknown` 厂商字段。
+- `RUSTFLAGS="--cfg tokio_unstable -C link-self-contained=no"`（`--cfg tokio_unstable` 运行时必需；`-C link-self-contained=no` 修重复的 `_start` 链接错误）。
 - `cargo build --release --locked --target
-  x86_64-unknown-linux-musl` (and `aarch64-unknown-linux-musl`).
-- Both binaries are static, single-file, under 50 MB.
+  x86_64-unknown-linux-musl`（以及 `aarch64-unknown-linux-musl`）。
+- 两个二进制都是静态、单文件、不到 50 MB。
 
-Three pitfalls, all hit and fixed during the build:
+构建中踩到三个坑，都已修：
 
-1. `musl.cc`'s 32-bit cross compiler segfaults on a 64-bit-only
-   kernel — abandoned for zig.
-2. zig rejects Rust-style triples (`x86_64-unknown-linux-musl`) —
-   wrappers strip `--target=*` and pin zig's own triple.
-3. Rust's own `rcrt1.o` and zig's `crt1.o` both define `_start` —
-   fixed with `-C link-self-contained=no`.
+1. `musl.cc` 的 32 位交叉编译器在只支持 64 位的内核上段错误——改用 zig。
+2. zig 拒绝 Rust 风格的 triple（`x86_64-unknown-linux-musl`）——包装器去掉 `--target=*`，钉死 zig 自己的 triple。
+3. Rust 自带的 `rcrt1.o` 与 zig 的 `crt1.o` 都定义了 `_start`——用 `-C link-self-contained=no` 修好。
 
-### 1.2 Peer verification
+### 1.2 逐项对照验证
 
-Session lifecycle (TTL expiry, capacity, 1024 DELETEs, RSS
-returning to baseline), tool counts, and a head-to-head load run:
-60,000 requests, zero freezes, against the old gateway freezing
-most of the time. One bug found by the prober during this stage:
-the whois client did not decode chunked bodies (see CHANGELOG).
+会话生命周期（TTL 过期、容量、1024 次 DELETE、RSS 回落基线）、工具数量，以及同场负载对比：60,000 次请求、零冻住，而旧网关多数时间都在冻住。本阶段探针发现一个 bug：whois 客户端不解码分块响应体（见 CHANGELOG）。
 
-### 1.3 Cutover
+### 1.3 切流
 
-The Rust gateway took over the main gateway port with all three
-presets verified green; the old gateway was retired the next day.
-The gateway has run in production since, including the log-flood
-fix (one `info!` per tool per `tools/list`, ~63.8 KB per request)
-that cut journal growth about 35×.
+Rust 网关接管主网关端口，三个预设全绿验证通过；旧网关次日退役。网关自此一直在生产运行，包括日志泛滥修法（每次 `tools/list`、每个工具一条 `info!`，每次请求约 63.8 KB），日志增长因此降了约 35 倍。

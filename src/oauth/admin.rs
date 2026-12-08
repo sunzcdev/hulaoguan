@@ -10,7 +10,7 @@
 //! - Login: `POST /admin/api/session/login` JSON `{username, password}`
 //!   -> 200 `{authenticated, account, csrfToken, expiresAt}` + Set-Cookie.
 //! - Guard: no admin account -> 403 `admin_setup_required`; no/invalid
-//!   session on GET -> 401 HTML "Sign in to approve access" (link to
+//!   session on GET -> 401 HTML "登录以授权访问" (link to
 //!   `/admin`); on consent POST, missing/invalid `csrf_token` in the body
 //!   -> 403 `csrf_required`.
 //!
@@ -219,10 +219,10 @@ pub fn csrf_ok(session: &AdminSession, presented: &str) -> bool {
     !presented.is_empty() && ct_eq(&session.csrf_token, presented)
 }
 
-/// The 401 HTML body for "Sign in to approve access" (no session on a
+/// The 401 HTML body for "登录以授权访问" (no session on a
 /// guarded GET). Mirrors the 1MCP copy.
 pub fn sign_in_html() -> String {
-    "<!doctype html><html><head><title>Sign in to approve access</title></head><body><h1>Sign in to approve access</h1><p><a href=\"/admin\">Sign in to 1MCP</a> to continue.</p></body></html>"
+    "<!doctype html><html><head><title>登录以授权访问</title></head><body><h1>登录以授权访问</h1><p><a href=\"/admin\">登录管理后台</a>以继续操作。</p></body></html>"
         .to_string()
 }
 

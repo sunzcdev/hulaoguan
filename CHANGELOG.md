@@ -1,102 +1,64 @@
-# Changelog
+# 变更日志
 
-All notable changes to Hulaoguan are documented here. Dates are
-2026-12, the month the gateway was built and cut over to production.
+Hulaoguan 的所有重要变更都记在这里。日期为 2026-12，即网关构建并切流到生产的月份。
 
-## [0.1.0] — 2026-12-08 (first public release)
+## [0.1.1] — 2026-12-08
 
-The gateway as it runs in production: stages 0–5, the log-flood fix
-("fix A"), and the chunked whois decoding fix.
+- 全中文：README、SPEC、变更日志、构建历史已翻成中文；管理登录页、授权同意页与全部 OAuth／Bearer 错误提示均为中文（错误码仍为英文协议常量，如 `invalid_client`、`invalid_grant`）。
 
-### Stage 0 — Skeleton (2026-12-06)
+## [0.1.0] — 2026-12-08（首个公开版本）
 
-- Single stdio echo downstream, Streamable HTTP transport,
-  `initialize` + `tools/list` + `tools/call` passthrough, no auth.
-- Foundation pinned: tower-mcp `=0.30.2` (`http` + `http-client`
-  features), tokio, axum, Rust 1.92.0.
-- Acceptance target set: gateway overhead p50 < 50 ms.
+即生产中运行的网关：阶段 0–5、日志泛滥修法（"fix A"）与分块 whois 解码修法。
 
-### Stage 1 — Aggregation (2026-12-06)
+### 阶段 0 — 骨架（2026-12-06）
 
-- Parallel downstream connect; merged tool directory.
-- Preset/tag filtering: `?preset=` selects a preset; ungranted
-  presets yield an empty tool list.
-- Tool names advertised as `server.tool` (tower-mcp 0.30.2 forbids
-  `:` in advertised names); allow-lists keep `server:tool`.
-- One `tools/call` times out after 5 s; a downstream failing
-  3 times trips open for 30 s.
-- Config loading from `mcp.json`-shaped files and presets files.
+- 单个 stdio echo 下游、Streamable HTTP 传输、`initialize` + `tools/list` + `tools/call` 直通，无鉴权。
+- 地基钉死：tower-mcp `=0.30.2`（`http` + `http-client` 特性）、tokio、axum、Rust 1.92.0。
+- 验收目标已定：网关开销 p50 < 50 ms。
 
-### Stage 2 — OAuth server (2026-12-06)
+### 阶段 1 — 聚合（2026-12-06）
 
-- OAuth 2.1 server: PKCE authorization-code flow, token storage,
-  consent, admin endpoints. Hand-written storage and consent on top
-  of the `oauth2` crate's protocol types.
-- Issues access tokens only: no `id_token`, no userinfo endpoint.
+- 并行连接下游；合并工具目录。
+- 预设/tag 过滤：`?preset=` 选择预设；没授到的预设返回空工具列表。
+- 工具名对外广告为 `server.tool`（tower-mcp 0.30.2 禁止广告名里出现 `:`）；allow-list 保持 `server:tool`。
+- 单次 `tools/call` 5 秒超时；一个下游失败 3 次就熔断 30 秒。
+- 从 `mcp.json` 形制的配置文件与预设文件加载配置。
 
-### Stage 3 — Tailscale identity auth (2026-12-06)
+### 阶段 2 — OAuth 服务端（2026-12-06）
 
-- Whois over the local `tailscaled` Unix socket (2 s timeout):
-  peer IP → MagicDNS name + stable node id.
-- Short-name normalization, 60 s whois cache, mapping file
-  re-read on change.
-- Header-presence branching: a request with an `Authorization`
-  header is Bearer-only; without one it is Tailscale-only. A bad
-  Bearer token never falls back to Tailscale. All failures are
-  fail-closed.
-- Startup flags: `--enable-tailscale-auth`,
-  `--tailscale-mapping-file`, `--tailscale-socket`.
+- OAuth 2.1 服务端：PKCE 授权码流程、令牌存储、授权同意、管理端点。存储与授权同意均为手写，建在 `oauth2` crate 的协议类型之上。
+- 只发访问令牌：无 `id_token`，无 userinfo 端点。
 
-### Stage 4 — Session management (2026-12-06)
+### 阶段 3 — Tailscale 身份鉴权（2026-12-06）
 
-- Journal-backed session store (one file per session, write-through
-  memory map); sessions do not survive a restart.
-- TTL 1800 s, cleanup every 60 s, capacity 1024 live sessions.
-  Past capacity, a new `initialize` returns `503` with code `-32000`
-  ("Session capacity exhausted").
-- Per-session audit note (client id, granted tags, preset, auth
-  method) on successful `initialize`.
-- Test-only flags: `--session-ttl-secs`,
-  `--session-cleanup-interval-secs`.
+- 经本地 `tailscaled` Unix socket 做 whois（2 秒超时）：peer IP → MagicDNS 名 + 稳定节点 id。
+- 短名规范化、60 秒 whois 缓存、映射文件变了就重读。
+- 按 header 有无分支：带 `Authorization` 头的请求只走 Bearer；不带头的只走 Tailscale。坏的 Bearer 令牌绝不回落到 Tailscale。所有失败都fail-closed。
+- 启动参数：`--enable-tailscale-auth`、`--tailscale-mapping-file`、`--tailscale-socket`。
 
-### Stage 5 — Hardening, peer verification, cutover (2026-12-07)
+### 阶段 4 — 会话管理（2026-12-06）
 
-- musl static builds for x86_64 and aarch64 (zig 0.15.1 cross
-  toolchain), wired into CI (`.github/workflows/build-musl.yml`).
-- Peer verification against the old gateway: tool counts, session
-  lifecycle (TTL expiry, capacity 1025th session → `503 -32000`,
-  1024 DELETEs, RSS returning to baseline), and a head-to-head
-  load run — 60,000 requests, zero freezes, against the old
-  gateway freezing most of the time.
-- Production cutover: the Rust gateway took over the main gateway
-  port; the old gateway was retired.
+- 落盘记日志的会话存储（每会话一个文件，直写内存映射）；会话不跨重启保留。
+- TTL 1800 秒，每 60 秒清理一次，容量 1024 个存活会话。超过容量后，新的 `initialize` 返回 `503`、错误码 `-32000`（"Session capacity exhausted"）。
+- 每会话审计备注（客户端 id、授得的 tag、预设、鉴权方式），记在 `initialize` 成功时。
+- 仅供测试的参数：`--session-ttl-secs`、`--session-cleanup-interval-secs`。
 
-### Fix A — log flood (2026-12-07/08)
+### 阶段 5 — 加固、逐项对照验证、切流（2026-12-07）
 
-- One `info!` log line per tool per `tools/list` request
-  (`src/main.rs:647`) wrote ~63.8 KB per request and ~54.9 GB in
-  14.35 hours. Changed to `tracing::debug!`. Journal growth fell
-  from ~268 KB/min to ~7.3 KB/min (about 35×).
+- x86_64 与 aarch64 的 musl 静态构建（zig 0.15.1 交叉工具链），接入 CI（`.github/workflows/build-musl.yml`）。
+- 与旧网关逐项对照验证：工具数量、会话生命周期（TTL 过期、容量：第 1025 个会话 → `503 -32000`、1024 次 DELETE、RSS 回落基线），以及同场负载对比——60,000 次请求、零冻住，而旧网关多数时间都在冻住。
+- 生产切流：Rust 网关接管了主网关端口；旧网关次日退役。
 
-### Chunked whois decoding (2026-12-07/08)
+### 修法 A — 日志泛滥（2026-12-07/08）
 
-- The Tailscale whois client only understood `Content-Length`
-  bodies. Once a whois JSON passed 2048 bytes, `tailscaled`
-  answered with `Transfer-Encoding: chunked` and the raw chunk
-  frames corrupted the JSON parse, failing whois closed.
-- Added `decode_chunked_body` (RFC 9112 §7.1) in
-  `src/oauth/tailscale.rs`: chunk extensions and trailers accepted
-  and ignored, decoded size capped, any malformed framing fails
-  closed. Chunked now overrides `Content-Length` (RFC 9112 §6.1).
-- 7 unit tests: single-chunk Wikipedia example, a 2070-byte
-  production-shaped JSON round-trip, multiple chunks with extensions,
-  trailers, empty body, malformed input failing closed, and
-  over-capacity failing closed.
+- 每次 `tools/list` 请求、每个工具打一条 `info!` 日志（`src/main.rs:647`），每次请求写约 63.8 KB，14.35 小时写了约 54.9 GB。改为 `tracing::debug!`。日志增长从约 268 KB/分钟降到约 7.3 KB/分钟（约 35 倍）。
 
-### CI — release asset names (2026-12-08)
+### 分块 whois 解码（2026-12-07/08）
 
-- The release job uploaded both musl binaries under the same
-  asset name (`rust-mcp-gateway`); the second upload failed with
-  HTTP 404. The two binaries are now uploaded under distinct
-  names (`rust-mcp-gateway-x86_64-musl`,
-  `rust-mcp-gateway-aarch64-musl`).
+- Tailscale whois 客户端只懂 `Content-Length` 响应体。whois JSON 一过 2048 字节，`tailscaled` 就以 `Transfer-Encoding: chunked` 应答，原始分块帧污染了 JSON 解析，whois fail-closed。
+- 在 `src/oauth/tailscale.rs` 里加了 `decode_chunked_body`（RFC 9112 §7.1）：分块扩展与 trailer 接受后忽略，解码后大小设上限，任何格式不对的分帧都fail-closed。分块现已优先于 `Content-Length`（RFC 9112 §6.1）。
+- 7 个单元测试：单分块 Wikipedia 示例、2070 字节生产形态 JSON 往返、多分块带扩展、trailer、空响应体、格式不对的输入fail-closed、超容量fail-closed。
+
+### CI — release 产物名（2026-12-08）
+
+- release 任务把两个 musl 二进制以同一个产物名（`rust-mcp-gateway`）上传；第二次上传以 HTTP 404 失败。两个二进制现在以不同的名字上传（`rust-mcp-gateway-x86_64-musl`、`rust-mcp-gateway-aarch64-musl`）。

@@ -9,13 +9,13 @@
 //!   from the socket remote address (`ConnectInfo<SocketAddr>`) ONLY;
 //!   `X-Forwarded-For` is never read. The peer resolves through the
 //!   tailscaled local whois API and the node mapping; any failure is a
-//!   401 `invalid_token` ("Tailscale identity not recognized").
+//!   401 `invalid_token` ("无法识别 Tailscale 身份").
 //! - No header and Tailscale not enabled -> 401 `invalid_token`
-//!   ("Missing Authorization header", stage-2 behaviour preserved).
+//!   ("缺少 Authorization 头", stage-2 behaviour preserved).
 //! - Malformed header / unknown token / expired token / family revoked /
 //!   token not in the family -> 401 `invalid_token`.
 //! - Token's `resource` must equal the gateway issuer, else 401
-//!   `invalid_token` ("Token was not issued for this resource").
+//!   `invalid_token` ("令牌不是发给本资源的").
 //! - 401 responses carry `WWW-Authenticate: Bearer ... resource_metadata`.
 //! - On success the request carries `AuthInfo` (client id, granted
 //!   scopes/tags/presets, resource, auth method) into the session
@@ -72,9 +72,15 @@ pub struct BearerGate {
     pub tailscale: Option<Arc<TailscaleIdentityResolver>>,
 }
 
-fn www_authenticate(issuer: &str, description: &str) -> String {
+/// WWW-Authenticate header for Bearer 401s. Header values must stay ASCII:
+/// the error description shown to the user lives in the JSON body (Chinese),
+/// while the header only repeats the ASCII error code. (Putting Chinese
+/// text in this header made hyper reject the whole response with 500
+/// "failed to parse header value" — found by the i18n verification run
+/// 2026-12-08, which is why the description is NOT interpolated here.)
+fn www_authenticate(issuer: &str) -> String {
     format!(
-        "Bearer realm=\"rust-mcp-gateway\", error=\"invalid_token\", error_description=\"{description}\", resource_metadata=\"{issuer}.well-known/oauth-protected-resource\""
+        "Bearer realm=\"rust-mcp-gateway\", error=\"invalid_token\", error_description=\"invalid_token\", resource_metadata=\"{issuer}.well-known/oauth-protected-resource\""
     )
 }
 
@@ -87,7 +93,7 @@ fn unauthorized(issuer: &str, description: &str) -> Response<Body> {
         StatusCode::UNAUTHORIZED,
         [(
             axum::http::header::WWW_AUTHENTICATE,
-            www_authenticate(issuer, description),
+            www_authenticate(issuer),
         )],
         axum::Json(body),
     )
@@ -135,31 +141,31 @@ pub fn verify_access_token(
 ) -> Result<AuthInfo, String> {
     let token_id = match token.strip_prefix("tk-") {
         Some(rest) if !rest.is_empty() => rest.to_string(),
-        _ => return Err("Malformed access token".to_string()),
+        _ => return Err("访问令牌格式错误".to_string()),
     };
     let session_id = format!("sess-{token_id}");
     let session = match store.get_session(&session_id) {
         Some(s) => s,
         None => {
             tracing::info!(token = %fingerprint(token), "bearer verify: unknown session");
-            return Err("Unknown access token".to_string());
+            return Err("未知的访问令牌".to_string());
         }
     };
     if session.expires_at <= now_secs() {
-        return Err("Token has expired".to_string());
+        return Err("令牌已过期".to_string());
     }
     if let Some(family_id) = &session.refresh_family_id {
         match store.get_family(family_id) {
             Some(fam) if fam.status == "active" => {
                 if !fam.access_token_ids.contains(&token_id) {
-                    return Err("Token is not part of the active refresh family".to_string());
+                    return Err("令牌不属于当前有效的刷新令牌族".to_string());
                 }
             }
-            _ => return Err("Refresh family is revoked".to_string()),
+            _ => return Err("刷新令牌族已被吊销".to_string()),
         }
     }
     if session.resource != issuer {
-        return Err("Token was not issued for this resource".to_string());
+        return Err("令牌不是发给本资源的".to_string());
     }
     let (granted_tags, granted_presets) =
         granted_from_scopes(&session.scopes, preset_tags);
@@ -201,10 +207,10 @@ pub async fn bearer_middleware(
     // therefore answers 401 here and never falls through.
     if let Some(header) = auth_header {
         let Some(token) = header.strip_prefix("Bearer ") else {
-            return unauthorized(&gate.issuer, "Malformed Authorization header");
+            return unauthorized(&gate.issuer, "Authorization 头格式错误");
         };
         if token.is_empty() {
-            return unauthorized(&gate.issuer, "Malformed Authorization header");
+            return unauthorized(&gate.issuer, "Authorization 头格式错误");
         }
         return match verify_access_token(&gate.store, &gate.issuer, token, &gate.preset_tags)
         {
@@ -218,7 +224,7 @@ pub async fn bearer_middleware(
     // Headerless request: Tailscale path when enabled, else the
     // stage-2 missing-header 401.
     let Some(resolver) = &gate.tailscale else {
-        return unauthorized(&gate.issuer, "Missing Authorization header");
+        return unauthorized(&gate.issuer, "缺少 Authorization 头");
     };
     // Peer IP is the socket remote address ONLY. Never a forwarded
     // header: `X-Forwarded-For` is not read anywhere on this path.
@@ -227,12 +233,12 @@ pub async fn bearer_middleware(
         .get::<ConnectInfo<std::net::SocketAddr>>()
         .map(|ci| ci.0.ip().to_string());
     let Some(peer_ip) = peer_ip else {
-        return unauthorized(&gate.issuer, "Tailscale identity not recognized");
+        return unauthorized(&gate.issuer, "无法识别 Tailscale 身份");
     };
     let resolved = resolver.resolve(&peer_ip, false).await;
     let Some(resolved) = resolved else {
         tracing::info!(peer_ip = %peer_ip, "tailscale verify: identity not recognized");
-        return unauthorized(&gate.issuer, "Tailscale identity not recognized");
+        return unauthorized(&gate.issuer, "无法识别 Tailscale 身份");
     };
     // The fork's processAuthenticated sets the Tailscale admission's
     // resource to the expected resource by construction; the Rust
@@ -265,8 +271,7 @@ pub async fn bearer_middleware(
 ///
 /// 1MCP's `SessionAdmissionCapacityError` path: a new session is refused
 /// when the subscription-owner count is at 1024, with HTTP 503 + JSON-RPC
-/// `{code: -32000, message: "Session capacity exhausted. Retry after a
-/// session is released.", id: null}` (fork
+/// `{code: -32000, message: "会话容量已满。请释放一个会话后重试。", id: null}` (fork
 /// `src/transport/http/routes/streamableHttpRoutes.ts` `sendSessionError`).
 /// The framework's `max_sessions(1024)` backstop answers the same
 /// situation with 503 plain text, so the gate lives here, in front of
@@ -339,7 +344,7 @@ pub async fn session_admission_middleware(
             "jsonrpc": "2.0",
             "error": {
                 "code": -32000,
-                "message": "Session capacity exhausted. Retry after a session is released."
+                "message": "会话容量已满。请释放一个会话后重试。"
             },
             "id": null,
         });

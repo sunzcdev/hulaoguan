@@ -103,7 +103,7 @@ fn rate_check(
         Err(oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "rate_limited",
-            "Too many requests",
+            "请求过于频繁",
         ))
     }
 }
@@ -126,7 +126,7 @@ fn validate_scopes(state: &OAuthState, scopes: &[String]) -> Result<(), Response
             return Err(oauth_error(
                 StatusCode::BAD_REQUEST,
                 "invalid_scope",
-                &format!("unknown scope {s}"),
+                &format!("未知的 scope {s}"),
             ));
         }
     }
@@ -280,7 +280,7 @@ async fn register(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "Request body must be valid JSON",
+            "请求体必须是合法 JSON",
         );
     };
     let redirect_uris: Vec<String> = value
@@ -296,7 +296,7 @@ async fn register(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_redirect_uri",
-            "redirect_uris is required and must not be empty",
+            "redirect_uris 必填且不能为空",
         );
     }
     for uri in &redirect_uris {
@@ -304,7 +304,7 @@ async fn register(
             return oauth_error(
                 StatusCode::BAD_REQUEST,
                 "invalid_redirect_uri",
-                "redirect_uris must be loopback URIs on this instance",
+                "redirect_uris 必须是本机的 loopback URI",
             );
         }
     }
@@ -367,7 +367,7 @@ async fn register(
         return oauth_error(
             StatusCode::INTERNAL_SERVER_ERROR,
             "server_error",
-            &format!("storing client failed: {e}"),
+            &format!("保存客户端失败：{e}"),
         );
     }
     tracing::info!(client = %fingerprint(&client_id), "DCR registered client");
@@ -431,7 +431,7 @@ fn validate_authorize(
     let client = match state.store.get_client(&p.client_id) {
         Some(c) => c,
         None => {
-            return Err(fail("invalid_client", "Unknown client_id"));
+            return Err(fail("invalid_client", "未知的 client_id"));
         }
     };
     let redirect_uri = match &p.redirect_uri {
@@ -443,7 +443,7 @@ fn validate_authorize(
             {
                 return Err(fail(
                     "invalid_request",
-                    "redirect_uri is not registered for this client",
+                    "该 redirect_uri 未在此客户端注册",
                 ));
             }
             uri.clone()
@@ -454,19 +454,19 @@ fn validate_authorize(
             } else {
                 return Err(fail(
                     "invalid_request",
-                    "redirect_uri is required when the client has multiple registered URIs",
+                    "客户端注册了多个 URI 时必须提供 redirect_uri",
                 ));
             }
         }
     };
     match &p.response_type {
         None => {
-            return Err(fail("invalid_request", "response_type is required"));
+            return Err(fail("invalid_request", "缺少 response_type"));
         }
         Some(rt) if rt != "code" => {
             return Err(fail(
                 "unsupported_response_type",
-                "Only the authorization code flow is supported",
+                "仅支持授权码流程",
             ));
         }
         _ => {}
@@ -476,7 +476,7 @@ fn validate_authorize(
         _ => {
             return Err(fail(
                 "invalid_request",
-                "code_challenge is required (PKCE S256)",
+                "缺少 code_challenge（PKCE S256）",
             ));
         }
     };
@@ -485,14 +485,14 @@ fn validate_authorize(
         _ => {
             return Err(fail(
                 "invalid_request",
-                "code_challenge_method must be S256",
+                "code_challenge_method 必须为 S256",
             ));
         }
     }
     let scopes = match &p.scope {
         Some(s) if !s.trim().is_empty() => parse_scopes(s),
         _ => {
-            return Err(fail("invalid_scope", "scope must not be empty"));
+            return Err(fail("invalid_scope", "scope 不能为空"));
         }
     };
     if let Err(r) = validate_scopes(state, &scopes) {
@@ -547,7 +547,7 @@ async fn authorize_impl(
         return oauth_error(
             StatusCode::INTERNAL_SERVER_ERROR,
             "server_error",
-            &format!("storing auth request failed: {e}"),
+            &format!("保存授权请求失败：{e}"),
         );
     }
     (
@@ -605,7 +605,7 @@ async fn consent_page(
         return oauth_error(
             StatusCode::FORBIDDEN,
             "admin_setup_required",
-            "No admin account has been set up",
+            "尚未设置管理员账号",
         );
     }
     let Some(session) = validate_admin_session(&state.store, Some(&cookie_map(&headers))) else {
@@ -620,14 +620,14 @@ async fn consent_page(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "auth_request_id is required",
+            "缺少 auth_request_id",
         );
     };
     let Some(req) = state.store.get_auth_request(id) else {
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "Unknown or expired auth_request_id",
+            "授权请求未知或已过期",
         );
     };
     let client = state
@@ -671,17 +671,17 @@ async fn consent_page(
     }
     let scopes_display = req.scopes.join(" ");
     let html = format!(
-        "<!doctype html><html><head><title>Approve access</title></head><body>\
-        <h1>Approve access</h1>\
-        <p>Client <b>{}</b> requests access to this gateway.</p>\
-        <p>Redirect URI: <code>{}</code></p>\
-        <p>Requested scopes: <code>{}</code></p>\
+        "<!doctype html><html><head><title>批准访问</title></head><body>\
+        <h1>批准访问</h1>\
+        <p>客户端 <b>{}</b> 请求访问本网关。</p>\
+        <p>重定向 URI：<code>{}</code></p>\
+        <p>请求的 scope：<code>{}</code></p>\
         <form method=\"post\" action=\"/admin/oauth/consent\">\
         <input type=\"hidden\" name=\"auth_request_id\" value=\"{}\">\
         <input type=\"hidden\" name=\"csrf_token\" value=\"{}\">\
-        <h2>Tags</h2>{tag_boxes}<h2>Presets</h2>{preset_boxes}\
-        <button type=\"submit\" name=\"action\" value=\"approve\">Approve</button> \
-        <button type=\"submit\" name=\"action\" value=\"deny\">Deny</button>\
+        <h2>标签</h2>{tag_boxes}<h2>预设</h2>{preset_boxes}\
+        <button type=\"submit\" name=\"action\" value=\"approve\">批准</button> \
+        <button type=\"submit\" name=\"action\" value=\"deny\">拒绝</button>\
         </form></body></html>",
         html_escape(&client),
         html_escape(&req.redirect_uri),
@@ -781,14 +781,14 @@ async fn consent_post(
         return oauth_error(
             StatusCode::FORBIDDEN,
             "admin_setup_required",
-            "No admin account has been set up",
+            "尚未设置管理员账号",
         );
     }
     let Some(session) = validate_admin_session(&state.store, Some(&cookie_map(&headers))) else {
         return oauth_error(
             StatusCode::UNAUTHORIZED,
             "admin_session_required",
-            "A valid admin session is required",
+            "需要有效的管理员会话",
         );
     };
     let ct = header_value(&headers, header::CONTENT_TYPE.as_str());
@@ -796,7 +796,7 @@ async fn consent_post(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "Could not parse the consent body",
+            "无法解析授权同意请求体",
         );
     };
     let csrf = value
@@ -807,7 +807,7 @@ async fn consent_post(
         return oauth_error(
             StatusCode::FORBIDDEN,
             "csrf_required",
-            "A valid csrf_token is required",
+            "需要有效的 csrf_token",
         );
     }
     let auth_request_id = value
@@ -818,7 +818,7 @@ async fn consent_post(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "Unknown or expired auth_request_id",
+            "授权请求未知或已过期",
         );
     };
     let action = value
@@ -855,7 +855,7 @@ async fn consent_post(
                     return oauth_error(
                         StatusCode::BAD_REQUEST,
                         "invalid_scope",
-                        "Granted scopes must be a subset of the requested scopes",
+                        "授予的 scope 必须是请求 scope 的子集",
                     );
                 }
             }
@@ -873,7 +873,7 @@ async fn consent_post(
                 return oauth_error(
                     StatusCode::INTERNAL_SERVER_ERROR,
                     "server_error",
-                    &format!("storing code failed: {e}"),
+                    &format!("保存授权码失败：{e}"),
                 );
             }
             state.store.delete_auth_request(auth_request_id);
@@ -886,7 +886,7 @@ async fn consent_post(
         _ => oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "action must be approve or deny",
+            "action 必须为 approve 或 deny",
         ),
     }
 }
@@ -904,7 +904,7 @@ fn authenticate_client(
         oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_client",
-            "Client authentication failed",
+            "客户端鉴权失败",
         )
     };
     let Some(client_id) = fields.get("client_id") else {
@@ -1062,7 +1062,7 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_request",
-                    "code is required",
+                    "缺少 code",
                 );
             };
             let Some(verifier) = fields.get("code_verifier") else {
@@ -1071,14 +1071,14 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "code_verifier is required",
+                    "缺少 code_verifier",
                 );
             };
             let Some(code_rec) = state.store.get_code(code) else {
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Unknown or expired authorization code",
+                    "授权码未知或已过期",
                 );
             };
             // PKCE is verified BEFORE the code is consumed: a failed
@@ -1087,14 +1087,14 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "code_verifier does not match code_challenge",
+                    "code_verifier 与 code_challenge 不匹配",
                 );
             }
             if code_rec.client_id != client.client_id {
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Authorization code was issued to a different client",
+                    "授权码是发给另一个客户端的",
                 );
             }
             let redirect_uri = fields.get("redirect_uri").map(|s| s.as_str()).unwrap_or("");
@@ -1102,7 +1102,7 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "redirect_uri does not match the authorization request",
+                    "redirect_uri 与授权请求不匹配",
                 );
             }
             if let Some(resource) = fields.get("resource") {
@@ -1110,7 +1110,7 @@ async fn token(
                     return oauth_error(
                         StatusCode::BAD_REQUEST,
                         "invalid_target",
-                        "resource does not match the authorization request",
+                        "resource 与授权请求不匹配",
                     );
                 }
             }
@@ -1130,7 +1130,7 @@ async fn token(
                 Err(e) => oauth_error(
                     StatusCode::INTERNAL_SERVER_ERROR,
                     "server_error",
-                    &format!("issuing tokens failed: {e}"),
+                    &format!("签发令牌失败：{e}"),
                 ),
             }
         }
@@ -1139,21 +1139,21 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_request",
-                    "refresh_token is required",
+                    "缺少 refresh_token",
                 );
             };
             let Some((family, current)) = state.store.lookup_refresh(refresh_token) else {
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Unknown refresh token",
+                    "刷新令牌未知",
                 );
             };
             if family.status != "active" {
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Refresh family is revoked",
+                    "刷新令牌族已被吊销",
                 );
             }
             if !current {
@@ -1167,14 +1167,14 @@ async fn token(
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Refresh token replay detected",
+                    "检测到刷新令牌重放",
                 );
             }
             if family.client_id != client.client_id {
                 return oauth_error(
                     StatusCode::BAD_REQUEST,
                     "invalid_grant",
-                    "Refresh token was issued to a different client",
+                    "刷新令牌是发给另一个客户端的",
                 );
             }
             let scopes = match fields.get("scope") {
@@ -1185,7 +1185,7 @@ async fn token(
                             return oauth_error(
                                 StatusCode::BAD_REQUEST,
                                 "invalid_scope",
-                                "Requested scope exceeds the granted scope",
+                                "请求的 scope 超出已授权的 scope",
                             );
                         }
                     }
@@ -1198,7 +1198,7 @@ async fn token(
                     return oauth_error(
                         StatusCode::BAD_REQUEST,
                         "invalid_target",
-                        "resource does not match the refresh family",
+                        "resource 与刷新令牌族不匹配",
                     );
                 }
             }
@@ -1215,14 +1215,14 @@ async fn token(
                 Err(e) => oauth_error(
                     StatusCode::INTERNAL_SERVER_ERROR,
                     "server_error",
-                    &format!("rotating tokens failed: {e}"),
+                    &format!("轮换令牌失败：{e}"),
                 ),
             }
         }
         _ => oauth_error(
             StatusCode::BAD_REQUEST,
             "unsupported_grant_type",
-            "grant_type must be authorization_code or refresh_token",
+            "grant_type 必须是 authorization_code 或 refresh_token",
         ),
     }
 }
@@ -1262,7 +1262,7 @@ async fn revoke(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
-            "token is required",
+            "缺少 token",
         );
     };
     let hint = fields.get("token_type_hint").map(|s| s.as_str());
@@ -1304,7 +1304,7 @@ async fn admin_login(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "admin_login_request_invalid",
-            "Request body must be valid JSON",
+            "请求体必须是合法 JSON",
         );
     };
     let username = value
@@ -1321,7 +1321,7 @@ async fn admin_login(
         return oauth_error(
             StatusCode::BAD_REQUEST,
             "admin_login_request_invalid",
-            "username and password are required",
+            "需要用户名和密码",
         );
     }
     let fail_key = format!("admin_login_fail:{ip}:{username}");
@@ -1333,7 +1333,7 @@ async fn admin_login(
         return oauth_error(
             StatusCode::TOO_MANY_REQUESTS,
             "admin_login_rate_limited",
-            "Too many failed login attempts",
+            "登录失败次数过多",
         );
     }
     let Some(account) = state.store.get_admin_account(&username) else {
@@ -1341,7 +1341,7 @@ async fn admin_login(
         return oauth_error(
             StatusCode::UNAUTHORIZED,
             "admin_login_failed",
-            "Invalid username or password",
+            "用户名或密码错误",
         );
     };
     if !verify_password(&password, &account.password_hash) {
@@ -1349,7 +1349,7 @@ async fn admin_login(
         return oauth_error(
             StatusCode::UNAUTHORIZED,
             "admin_login_failed",
-            "Invalid username or password",
+            "用户名或密码错误",
         );
     }
     state.rate_limiter.clear(&fail_key);
@@ -1359,7 +1359,7 @@ async fn admin_login(
             return oauth_error(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 "server_error",
-                &format!("creating admin session failed: {e}"),
+                &format!("创建管理会话失败：{e}"),
             );
         }
     };
