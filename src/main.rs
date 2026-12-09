@@ -583,7 +583,7 @@ async fn main() -> Result<(), BoxError> {
 
     // 2. Build one router over the merged catalog. Each handler forwards
     // the raw JSON args to its downstream (breaker + 5s timeout inside).
-    let mut router = McpRouter::new().server_info("rust-mcp-gateway", "0.1.0");
+    let mut router = McpRouter::new().server_info("rust-mcp-gateway", env!("CARGO_PKG_VERSION"));
     for (prefixed, server, def) in &catalog {
         let downstream = Arc::clone(
             pool.get(server)

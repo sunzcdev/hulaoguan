@@ -2,6 +2,10 @@
 
 Hulaoguan 的所有重要变更都记在这里。日期为 2026-12，即网关构建并切流到生产的月份。
 
+## [0.1.2] — 2026-12-09
+
+- 修版本号自报：`initialize` 返回的 `serverInfo.version` 之前写死为 `0.1.0`（`src/main.rs:586`），与 `Cargo.toml` 脱节；现改为 `env!("CARGO_PKG_VERSION")`，跟 `Cargo.toml` 走，实测自报 `0.1.2`。功能未变。
+
 ## [0.1.1] — 2026-12-08
 
 - 全中文：README、SPEC、变更日志、构建历史已翻成中文；管理登录页、授权同意页与全部 OAuth／Bearer 错误提示均为中文（错误码仍为英文协议常量，如 `invalid_client`、`invalid_grant`）。

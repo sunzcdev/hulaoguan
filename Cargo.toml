@@ -1,6 +1,6 @@
 [package]
 name = "rust-mcp-gateway"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Hulaoguan: a Rust MCP gateway aggregating downstream MCP servers behind one Streamable HTTP endpoint, with presets, OAuth 2.1, Tailscale identity auth, and session management."
 license = "Apache-2.0"
